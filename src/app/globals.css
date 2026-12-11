@@ -1,0 +1,410 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+ * Nexora Iris: design tokens.
+ *
+ * Light is warm paper with cool ink; dark is blue-tinted graphite.
+ * Every color is OKLCH. Contrast is enforced by src/lib/design/contrast.test.ts.
+ *
+ * Naming: `x` is a solid fill, `x-soft` a tinted surface, and `x-fg` text in that
+ * color on a neutral or soft surface. `fg-on-x` is text on the solid fill.
+ */
+:root {
+  color-scheme: light;
+
+  --accent-h: 277;
+  --accent-c: 0.2;
+
+  --background: oklch(0.976 0.005 90);
+  --surface-1: oklch(0.995 0.002 90);
+  --surface-2: oklch(0.96 0.006 90);
+  --surface-3: oklch(0.932 0.008 90);
+  --overlay: oklch(0.2 0.02 275 / 0.42);
+
+  --fg: oklch(0.22 0.025 275);
+  --fg-muted: oklch(0.44 0.022 275);
+  --fg-subtle: oklch(0.51 0.018 275);
+
+  --border: oklch(0.89 0.008 90);
+  --border-strong: oklch(0.63 0.016 275);
+  --ring: var(--accent);
+
+  --accent: oklch(0.52 var(--accent-c) var(--accent-h));
+  --accent-hover: oklch(0.47 var(--accent-c) var(--accent-h));
+  --accent-active: oklch(0.42 var(--accent-c) var(--accent-h));
+  --accent-soft: oklch(0.945 0.032 var(--accent-h));
+  --accent-fg: oklch(0.47 calc(var(--accent-c) * 0.95) var(--accent-h));
+  --fg-on-accent: oklch(0.99 0.005 277);
+
+  --success: oklch(0.6 0.14 155);
+  --success-soft: oklch(0.945 0.04 155);
+  --success-fg: oklch(0.43 0.1 155);
+  --warning: oklch(0.72 0.15 70);
+  --warning-soft: oklch(0.95 0.05 85);
+  --warning-fg: oklch(0.46 0.1 65);
+  --danger: oklch(0.54 0.2 25);
+  --danger-hover: oklch(0.49 0.19 25);
+  --danger-active: oklch(0.44 0.17 25);
+  --danger-soft: oklch(0.945 0.03 20);
+  --danger-fg: oklch(0.5 0.18 25);
+  --fg-on-danger: oklch(0.99 0.005 25);
+  --info: oklch(0.58 0.13 240);
+  --info-soft: oklch(0.945 0.03 240);
+  --info-fg: oklch(0.45 0.11 245);
+
+  --priority-urgent: oklch(0.54 0.2 25);
+  --priority-high: oklch(0.6 0.15 50);
+  --priority-medium: oklch(0.56 0.12 245);
+  --priority-low: oklch(0.55 0.02 275);
+
+  /* Fixed order, checked for color-blind separation between neighbors. */
+  --chart-1: oklch(0.52 0.2 277);
+  --chart-2: oklch(0.62 0.11 195);
+  --chart-3: oklch(0.65 0.14 62);
+  --chart-4: oklch(0.56 0.2 350);
+  --chart-5: oklch(0.6 0.14 240);
+  --chart-6: oklch(0.58 0.14 152);
+
+  --avatar-bg-l: 0.89;
+  --avatar-bg-c: 0.055;
+  --avatar-fg-l: 0.38;
+  --avatar-fg-c: 0.1;
+
+  --elevation-edge: inset 0 0 0 0 transparent;
+  --elevation-sm: 0 1px 2px oklch(0.3 0.03 275 / 0.06), 0 1px 1px oklch(0.3 0.03 275 / 0.04);
+  --elevation-md: 0 8px 24px -6px oklch(0.3 0.03 275 / 0.16), 0 2px 6px oklch(0.3 0.03 275 / 0.06);
+  --elevation-lg:
+    0 28px 64px -16px oklch(0.3 0.03 275 / 0.28), 0 6px 16px oklch(0.3 0.03 275 / 0.08);
+
+  --duration-fast: 120ms;
+  --duration-base: 200ms;
+  --duration-slow: 320ms;
+}
+
+.dark {
+  color-scheme: dark;
+
+  --background: oklch(0.165 0.014 268);
+  --surface-1: oklch(0.2 0.016 268);
+  --surface-2: oklch(0.235 0.018 268);
+  --surface-3: oklch(0.28 0.02 268);
+  --overlay: oklch(0.1 0.012 268 / 0.68);
+
+  --fg: oklch(0.965 0.005 268);
+  --fg-muted: oklch(0.77 0.015 268);
+  --fg-subtle: oklch(0.69 0.017 268);
+
+  --border: oklch(0.295 0.018 268);
+  --border-strong: oklch(0.55 0.022 268);
+  --ring: var(--accent);
+
+  --accent: oklch(0.7 calc(var(--accent-c) * 0.8) var(--accent-h));
+  --accent-hover: oklch(0.755 calc(var(--accent-c) * 0.7) var(--accent-h));
+  --accent-active: oklch(0.65 calc(var(--accent-c) * 0.85) var(--accent-h));
+  --accent-soft: oklch(0.29 calc(var(--accent-c) * 0.35) var(--accent-h));
+  --accent-fg: oklch(0.82 calc(var(--accent-c) * 0.5) var(--accent-h));
+  --fg-on-accent: oklch(0.16 0.025 277);
+
+  --success: oklch(0.74 0.14 155);
+  --success-soft: oklch(0.28 0.045 155);
+  --success-fg: oklch(0.83 0.12 155);
+  --warning: oklch(0.8 0.14 80);
+  --warning-soft: oklch(0.3 0.05 75);
+  --warning-fg: oklch(0.86 0.11 85);
+  --danger: oklch(0.69 0.17 22);
+  --danger-hover: oklch(0.74 0.15 22);
+  --danger-active: oklch(0.65 0.18 22);
+  --danger-soft: oklch(0.29 0.07 20);
+  --danger-fg: oklch(0.82 0.1 20);
+  --fg-on-danger: oklch(0.16 0.025 22);
+  --info: oklch(0.72 0.12 240);
+  --info-soft: oklch(0.28 0.05 245);
+  --info-fg: oklch(0.83 0.085 240);
+
+  --priority-urgent: oklch(0.7 0.17 22);
+  --priority-high: oklch(0.77 0.14 60);
+  --priority-medium: oklch(0.72 0.12 240);
+  --priority-low: oklch(0.65 0.02 268);
+
+  --chart-1: oklch(0.66 0.17 280);
+  --chart-2: oklch(0.69 0.11 195);
+  --chart-3: oklch(0.69 0.14 68);
+  --chart-4: oklch(0.64 0.19 350);
+  --chart-5: oklch(0.62 0.13 242);
+  --chart-6: oklch(0.66 0.14 152);
+
+  --avatar-bg-l: 0.37;
+  --avatar-bg-c: 0.07;
+  --avatar-fg-l: 0.92;
+  --avatar-fg-c: 0.05;
+
+  --elevation-edge: inset 0 1px 0 oklch(1 0 0 / 0.06);
+  --elevation-sm: 0 1px 2px oklch(0 0 0 / 0.3), 0 0 0 0 transparent;
+  --elevation-md: 0 10px 28px -6px oklch(0 0 0 / 0.55), 0 2px 6px oklch(0 0 0 / 0.3);
+  --elevation-lg: 0 32px 72px -16px oklch(0 0 0 / 0.75), 0 6px 18px oklch(0 0 0 / 0.35);
+}
+
+/* Accent variants. Set data-accent on <html>; iris is the default. */
+[data-accent="ocean"] {
+  --accent-h: 245;
+  --accent-c: 0.14;
+}
+
+[data-accent="emerald"] {
+  --accent-h: 160;
+  --accent-c: 0.11;
+}
+
+[data-accent="amber"] {
+  --accent-h: 68;
+  --accent-c: 0.15;
+}
+
+/* Amber only reads as amber when light, so in the light theme it carries dark text. */
+[data-accent="amber"]:not(.dark) {
+  --accent: oklch(0.77 0.155 70);
+  --accent-hover: oklch(0.73 0.152 68);
+  --accent-active: oklch(0.69 0.147 66);
+  --accent-fg: oklch(0.46 0.1 62);
+  --fg-on-accent: oklch(0.21 0.03 60);
+  --ring: oklch(0.6 0.13 62);
+}
+
+[data-accent="rose"] {
+  --accent-h: 5;
+  --accent-c: 0.19;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-surface-1: var(--surface-1);
+  --color-surface-2: var(--surface-2);
+  --color-surface-3: var(--surface-3);
+  --color-overlay: var(--overlay);
+
+  --color-fg: var(--fg);
+  --color-fg-muted: var(--fg-muted);
+  --color-fg-subtle: var(--fg-subtle);
+  --color-fg-on-accent: var(--fg-on-accent);
+  --color-fg-on-danger: var(--fg-on-danger);
+
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-ring: var(--ring);
+
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-active: var(--accent-active);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-fg: var(--accent-fg);
+
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+  --color-success-fg: var(--success-fg);
+  --color-warning: var(--warning);
+  --color-warning-soft: var(--warning-soft);
+  --color-warning-fg: var(--warning-fg);
+  --color-danger: var(--danger);
+  --color-danger-hover: var(--danger-hover);
+  --color-danger-active: var(--danger-active);
+  --color-danger-soft: var(--danger-soft);
+  --color-danger-fg: var(--danger-fg);
+  --color-info: var(--info);
+  --color-info-soft: var(--info-soft);
+  --color-info-fg: var(--info-fg);
+
+  --color-priority-urgent: var(--priority-urgent);
+  --color-priority-high: var(--priority-high);
+  --color-priority-medium: var(--priority-medium);
+  --color-priority-low: var(--priority-low);
+
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-chart-6: var(--chart-6);
+
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+
+  --shadow-sm: var(--elevation-edge), var(--elevation-sm);
+  --shadow-md: var(--elevation-edge), var(--elevation-md);
+  --shadow-lg: var(--elevation-edge), var(--elevation-lg);
+
+  --animate-fade-in: fade-in var(--duration-base) var(--ease-out);
+  --animate-fade-out: fade-out var(--duration-fast) var(--ease-out);
+  --animate-pop-in: pop-in var(--duration-base) var(--ease-out);
+  --animate-pop-out: pop-out var(--duration-fast) var(--ease-out);
+  --animate-slide-in-right: slide-in-right var(--duration-slow) var(--ease-out);
+  --animate-slide-out-right: slide-out-right var(--duration-base) var(--ease-out);
+  --animate-slide-in-up: slide-in-up var(--duration-slow) var(--ease-out);
+  --animate-slide-out-down: slide-out-down var(--duration-base) var(--ease-out);
+  --animate-shimmer: shimmer 1.8s linear infinite;
+}
+
+@theme {
+  /* 12 / 13 / 14 / 16 / 20 / 24 / 30 / 36 */
+  --text-xs: 0.75rem;
+  --text-xs--line-height: 1rem;
+  --text-sm: 0.8125rem;
+  --text-sm--line-height: 1.25rem;
+  --text-base: 0.875rem;
+  --text-base--line-height: 1.3125rem;
+  --text-md: 1rem;
+  --text-md--line-height: 1.5rem;
+  --text-lg: 1.25rem;
+  --text-lg--line-height: 1.75rem;
+  --text-lg--letter-spacing: -0.015em;
+  --text-xl: 1.5rem;
+  --text-xl--line-height: 2rem;
+  --text-xl--letter-spacing: -0.02em;
+  --text-2xl: 1.875rem;
+  --text-2xl--line-height: 2.25rem;
+  --text-2xl--letter-spacing: -0.025em;
+  --text-3xl: 2.25rem;
+  --text-3xl--line-height: 2.5rem;
+  --text-3xl--letter-spacing: -0.03em;
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --default-transition-duration: 120ms;
+  --default-transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@layer base {
+  html {
+    scroll-padding-top: 8rem;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: var(--background);
+    color: var(--fg);
+    font-size: var(--text-base);
+    line-height: 1.5;
+  }
+
+  ::selection {
+    background-color: var(--accent);
+    color: var(--fg-on-accent);
+  }
+
+  /* The offset shows the surface underneath, so the ring reads on any background. */
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    ::before,
+    ::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+/* 16 / 24 / 32 px on mobile / tablet / desktop */
+@utility gutter {
+  padding-inline: --spacing(4);
+
+  @variant md {
+    padding-inline: --spacing(6);
+  }
+
+  @variant xl {
+    padding-inline: --spacing(8);
+  }
+}
+
+/* Small mono label for IDs, dates, and section markers. */
+@utility text-meta {
+  font-family: var(--font-geist-mono);
+  font-size: 0.75rem;
+  line-height: 1rem;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Accent light source. Reserved for hero and empty states. */
+@utility glow {
+  background-image: radial-gradient(
+    ellipse 60% 60% at 50% 40%,
+    color-mix(in oklch, var(--accent) 18%, transparent),
+    transparent
+  );
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes fade-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px) scale(0.97);
+  }
+}
+
+@keyframes pop-out {
+  to {
+    opacity: 0;
+    transform: scale(0.98);
+  }
+}
+
+@keyframes slide-in-right {
+  from {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes slide-out-right {
+  to {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes slide-in-up {
+  from {
+    transform: translateY(100%);
+  }
+}
+
+@keyframes slide-out-down {
+  to {
+    transform: translateY(100%);
+  }
+}
+
+@keyframes shimmer {
+  from {
+    background-position: 200% 0;
+  }
+
+  to {
+    background-position: -200% 0;
+  }
+}
