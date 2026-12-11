@@ -3,7 +3,7 @@
 Nine boards that present NEXORA's design as a case study, for a portfolio.
 
 **These are PNG images, not an editable Figma file.** For that, see
-[the design handoff](../../../../docs/figma-handoff/README.md).
+[the design handoff](../../figma-handoff/README.md).
 
 Every screen and component is captured from the working app, with its built-in demo data, so nothing
 shown is made up for the picture. The numbered specs are measured from the app too.
