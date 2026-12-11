@@ -78,7 +78,8 @@ test("shows failures when asked to", async ({ page }) => {
   const failed = page.getByText(/Couldn’t reach the server/).first();
   for (let attempt = 0; attempt < 40 && !(await failed.isVisible()); attempt++) {
     await page.getByLabel("Job title").fill(`Job ${attempt}`);
-    await page.getByRole("button", { name: "Save changes" }).click();
+    // Not a click, since the last message can cover the button on a phone.
+    await page.getByLabel("Job title").press("Enter");
     await page.waitForTimeout(150);
   }
   await expect(failed).toBeVisible();
