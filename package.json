@@ -16,7 +16,7 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "test:e2e": "playwright test",
-    "boards": "node scripts/boards/build.mjs",
+    "boards": "node scripts/boards/build.mjs && node scripts/boards/overview.mjs",
     "check": "npm run typecheck && npm run lint && npm run test"
   },
   "dependencies": {

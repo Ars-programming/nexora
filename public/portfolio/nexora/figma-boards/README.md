@@ -65,6 +65,23 @@ The two themes side by side, by screen and by component, then all five accents.
 
 Each is drawn at 1440px wide and saved at twice that.
 
+## Page overviews
+
+The [overview](overview) folder shows all 12 pages at once, as full-length pictures of the production
+build. Nothing in the pictures is edited.
+
+| File                               | Shows                                         | Size         |
+| ---------------------------------- | --------------------------------------------- | ------------ |
+| `nexora-desktop-overview.png`      | Every page at 1440px, in one row              | 6064 × 1306  |
+| `nexora-desktop-overview-dark.png` | The same, in the dark theme                   | 6064 × 1306  |
+| `nexora-desktop-overview-hd.png`   | Every page at 1440px, larger, in five columns | 4620 × 4393  |
+| `nexora-tablet-overview.png`       | Every page at 768px, in one row               | 6064 × 2186  |
+| `nexora-mobile-overview.png`       | Every page at 375px, in one row               | 5200 × 5674  |
+| `nexora-mobile-overview-dark.png`  | The same, in the dark theme                   | 5200 × 5674  |
+| `nexora-mobile-overview-hd.png`    | Every page at 375px, larger, in five columns  | 3080 × 12212 |
+
+`overview/desktop` and `overview/mobile` hold each page on its own, at twice the size of the screen.
+
 ## Make them again
 
 After changing the app, run `npm run build` and `npx next start -p 3100`, then `npm run boards` in
