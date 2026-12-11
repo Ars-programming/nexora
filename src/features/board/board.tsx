@@ -40,10 +40,9 @@ const filterParams = ["q", "assignee", "priority"];
 
 export function BoardFilters() {
   const team = useTeam();
-  const [searchKey, setSearchKey] = useState(0);
   return (
     <div className="mb-4 flex flex-wrap items-center gap-2">
-      <SearchFilter key={searchKey} label="Search tasks" />
+      <SearchFilter label="Search tasks" />
       <SelectFilter
         label="Assignee"
         param="assignee"
@@ -59,7 +58,7 @@ export function BoardFilters() {
         all="Any priority"
         options={priorityOptions}
       />
-      <ClearFilters params={filterParams} onClear={() => setSearchKey((key) => key + 1)} />
+      <ClearFilters params={filterParams} />
     </div>
   );
 }

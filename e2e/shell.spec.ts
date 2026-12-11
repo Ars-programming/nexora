@@ -105,6 +105,12 @@ const pages = [
   "/board?project=all",
   "/tasks",
   "/tasks?task=CHK-14",
+  "/calendar",
+  "/calendar?view=week",
+  "/team",
+  "/team/member-priya",
+  "/notifications",
+  "/search?q=design",
 ];
 
 for (const path of pages) {

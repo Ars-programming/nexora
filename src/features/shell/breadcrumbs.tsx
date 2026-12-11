@@ -4,20 +4,26 @@ import { ChevronRight } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { cn } from "@/lib/utils/cn";
-import { useProjectByKey } from "@/stores";
+import type { MemberId } from "@/lib/schemas";
+import { useMember, useProjectByKey } from "@/stores";
 import { isCurrent, navItems } from "./nav";
+
+/** Search has no link of its own in the navigation. */
+const sections = [...navItems, { href: "/search", label: "Search" }];
 
 /** The name of whatever the address points to within its section. */
 function useChildName(pathname: string): string | undefined {
   const [, section, id = ""] = pathname.split("/");
   const project = useProjectByKey(id);
-  return section === "projects" ? project?.name : undefined;
+  const member = useMember(id as MemberId);
+  if (section === "projects") return project?.name;
+  return section === "team" ? member?.name : undefined;
 }
 
 /** The section, and what is open within it. */
 export function Breadcrumbs() {
   const pathname = usePathname();
-  const section = navItems.find(({ href }) => isCurrent(href, pathname));
+  const section = sections.find(({ href }) => isCurrent(href, pathname));
   const child = useChildName(pathname);
   if (!section) return null;
 

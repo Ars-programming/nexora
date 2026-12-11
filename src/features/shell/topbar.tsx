@@ -15,6 +15,7 @@ import {
   Kbd,
 } from "@/components/ui";
 import { openDialog } from "@/stores";
+import { NotificationsPopover } from "@/features/notifications/notifications-popover";
 import { Breadcrumbs } from "./breadcrumbs";
 import { UserMenu } from "./user-menu";
 
@@ -61,6 +62,7 @@ export function Topbar() {
               </DropdownMenuItem>
             </DropdownMenuContent>
           </DropdownMenu>
+          <NotificationsPopover />
           <ThemeToggle variant="ghost" />
           <UserMenu />
         </div>

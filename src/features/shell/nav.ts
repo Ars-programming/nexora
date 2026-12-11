@@ -1,8 +1,11 @@
 import {
+  Bell,
+  CalendarDays,
   CircleCheckBig,
   FolderKanban,
   LayoutDashboard,
   SquareKanban,
+  Users,
   type LucideIcon,
 } from "lucide-react";
 
@@ -21,6 +24,9 @@ export const navItems: NavItem[] = [
   { href: "/projects", label: "Projects", icon: FolderKanban, hotkey: "p", primary: true },
   { href: "/board", label: "Board", icon: SquareKanban, hotkey: "b", primary: true },
   { href: "/tasks", label: "Tasks", icon: CircleCheckBig, hotkey: "t", primary: true },
+  { href: "/calendar", label: "Calendar", icon: CalendarDays, hotkey: "c" },
+  { href: "/team", label: "Team", icon: Users, hotkey: "m" },
+  { href: "/notifications", label: "Notifications", icon: Bell, hotkey: "n" },
 ];
 
 export function isCurrent(href: string, pathname: string): boolean {

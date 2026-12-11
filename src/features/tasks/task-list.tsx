@@ -67,7 +67,6 @@ export function TaskList({ tasks, hideProject = false }: TaskListProps) {
   const team = useTeam();
   const activeProjects = useActiveProjects();
   const [selected, setSelected] = useState<ReadonlySet<TaskId>>(new Set());
-  const [searchKey, setSearchKey] = useState(0);
 
   const search = useQuery("q");
   const status = useQuery("status");
@@ -107,7 +106,7 @@ export function TaskList({ tasks, hideProject = false }: TaskListProps) {
   return (
     <>
       <div className="mb-5 flex flex-wrap items-center gap-2">
-        <SearchFilter key={searchKey} label="Search tasks" />
+        <SearchFilter label="Search tasks" />
         <Button
           variant="secondary"
           aria-pressed={isMine}
@@ -144,7 +143,7 @@ export function TaskList({ tasks, hideProject = false }: TaskListProps) {
           ]}
         />
         <SelectFilter label="Due" param="due" all="Any due date" options={dueFilters} />
-        <ClearFilters params={params} onClear={() => setSearchKey((key) => key + 1)} />
+        <ClearFilters params={params} />
       </div>
 
       {rows.length === 0 ? (

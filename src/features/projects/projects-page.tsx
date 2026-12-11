@@ -1,7 +1,6 @@
 "use client";
 
 import { Archive, FolderKanban, LayoutGrid, List, Plus, SearchX } from "lucide-react";
-import { useState } from "react";
 import { ClearFilters, SearchFilter, SelectFilter } from "@/components/layout/filters";
 import { PageHeader } from "@/components/layout/page-header";
 import { Button, EmptyState, IconButton, toOptions } from "@/components/ui";
@@ -29,8 +28,6 @@ export function ProjectsPage() {
     sort: useQuery("sort"),
     archived: isArchive,
   };
-  // Clearing the filters starts the search box again, since it keeps its own text.
-  const [searchKey, setSearchKey] = useState(0);
 
   const shown = filterProjects(projects, filters);
   const leads = [...new Set(projects.map(({ leadId }) => leadId))].flatMap((id) => {
@@ -68,7 +65,7 @@ export function ProjectsPage() {
       />
 
       <div className="mb-5 flex flex-wrap items-center gap-2">
-        <SearchFilter key={searchKey} label="Search projects" />
+        <SearchFilter label="Search projects" />
         <SelectFilter
           label="Status"
           param="status"
@@ -82,7 +79,7 @@ export function ProjectsPage() {
           options={toOptions(projectHealths, projectHealthLabels)}
         />
         <SelectFilter label="Lead" param="lead" all="Any lead" options={leads} />
-        <ClearFilters params={params} onClear={() => setSearchKey((key) => key + 1)} />
+        <ClearFilters params={params} />
         <div className="flex items-center gap-2 sm:ml-auto">
           <SelectFilter
             label="Sort by"

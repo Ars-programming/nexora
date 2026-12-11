@@ -12,7 +12,7 @@ import { useProject } from "@/stores";
 type TaskLinkProps = Omit<ComponentProps<typeof Link>, "href"> & { task: Task };
 
 /** Opens a task on top of the current page. In a new tab, it opens on its project. */
-export function TaskLink({ task, className, children, ...props }: TaskLinkProps) {
+export function TaskLink({ task, className, children, onClick, ...props }: TaskLinkProps) {
   const project = useProject(task.projectId);
   if (!project) return null;
   const key = getTaskKey(task, project);
@@ -23,6 +23,7 @@ export function TaskLink({ task, className, children, ...props }: TaskLinkProps)
       scroll={false}
       className={cn("rounded-sm hover:underline", className)}
       onClick={(event) => {
+        onClick?.(event);
         if (event.ctrlKey || event.metaKey || event.shiftKey) return;
         event.preventDefault();
         setQuery({ task: key }, "push");

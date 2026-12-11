@@ -1,5 +1,5 @@
 import { create } from "zustand";
-import type { ProjectId, TaskStatus } from "@/lib/schemas";
+import type { MemberId, ProjectId, TaskStatus } from "@/lib/schemas";
 
 /** Which of the dialogs that can be opened from anywhere is open. */
 export type OpenDialog =
@@ -8,6 +8,8 @@ export type OpenDialog =
   | { type: "project"; id?: ProjectId }
   /** Creates a task, with some of it filled in. */
   | { type: "task"; projectId?: ProjectId; status?: TaskStatus; dueDate?: string }
+  /** Without an ID, this adds someone to the team. */
+  | { type: "member"; id?: MemberId }
   | { type: "shortcuts" }
   | { type: "reset" };
 

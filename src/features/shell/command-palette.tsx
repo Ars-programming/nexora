@@ -10,6 +10,8 @@ import {
   Palette,
   RotateCcw,
   Search,
+  UserPlus,
+  UserRound,
   type LucideIcon,
 } from "lucide-react";
 import { useTheme } from "next-themes";
@@ -19,7 +21,7 @@ import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/compone
 import { accents } from "@/lib/design/accents";
 import { getTaskKey } from "@/lib/domain/task";
 import { setQuery } from "@/lib/hooks/use-query";
-import { projectPath } from "@/lib/routes";
+import { memberPath, projectPath } from "@/lib/routes";
 import {
   closeDialog,
   openDialog,
@@ -27,8 +29,10 @@ import {
   useActiveTasks,
   useProjectRecords,
   useProjects,
+  useTeam,
   useUiStore,
 } from "@/stores";
+import { useSearch } from "@/features/search/use-search";
 import { navItems } from "./nav";
 import { themes } from "./user-menu";
 
@@ -65,6 +69,8 @@ function PaletteContent() {
   const projectRecords = useProjectRecords();
   const tasks = useActiveTasks();
   const [search, setSearch] = useState("");
+  const team = useTeam();
+  const hasResults = useSearch(search).total > 0;
 
   return (
     <Command label="Command palette" loop filter={matchWords} className="flex min-h-0 flex-col">
@@ -106,6 +112,13 @@ function PaletteContent() {
             New task
           </PaletteItem>
           <PaletteItem
+            icon={UserPlus}
+            value="Add teammate"
+            onSelect={() => openDialog({ type: "member" })}
+          >
+            Add teammate
+          </PaletteItem>
+          <PaletteItem
             icon={FolderPlus}
             value="New project"
             onSelect={() => openDialog({ type: "project" })}
@@ -128,6 +141,19 @@ function PaletteContent() {
           ))}
         </Command.Group>
 
+        <Command.Group heading="People" className={groupStyles}>
+          {team.map((member) => (
+            <PaletteItem
+              key={member.id}
+              icon={UserRound}
+              value={`${member.name} ${member.title}`}
+              onSelect={() => router.push(memberPath(member))}
+            >
+              {member.name}
+            </PaletteItem>
+          ))}
+        </Command.Group>
+
         {search.trim().length >= 2 ? (
           <Command.Group heading="Tasks" className={groupStyles}>
             {tasks.map((task) => {
@@ -146,6 +172,18 @@ function PaletteContent() {
                 </PaletteItem>
               );
             })}
+          </Command.Group>
+        ) : null}
+
+        {search.trim().length >= 2 && hasResults ? (
+          <Command.Group className={groupStyles}>
+            <PaletteItem
+              icon={Search}
+              value={`See all results for ${search}`}
+              onSelect={() => router.push(`/search?q=${encodeURIComponent(search.trim())}`)}
+            >
+              See all results for “{search.trim()}”
+            </PaletteItem>
           </Command.Group>
         ) : null}
 

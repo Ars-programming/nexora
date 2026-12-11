@@ -1,6 +1,7 @@
 "use client";
 
 import { differenceInCalendarDays, parseISO } from "date-fns";
+import Link from "next/link";
 import type { ReactNode } from "react";
 import { ChartCard, DonutChart, statusColors, Swatch } from "@/components/charts";
 import {
@@ -17,6 +18,7 @@ import { DueDate } from "@/features/tasks/due-date";
 import { TaskLink } from "@/features/tasks/task-link";
 import { isOverdue } from "@/lib/domain/task";
 import { useToday } from "@/lib/hooks/use-now";
+import { memberPath } from "@/lib/routes";
 import type { Project } from "@/lib/schemas";
 import { formatDay, plural } from "@/lib/utils/format";
 import {
@@ -133,7 +135,12 @@ export function ProjectOverview({ project }: { project: Project }) {
               <li key={member.id} className="flex items-center gap-3">
                 <Avatar name={member.name} />
                 <div className="min-w-0 flex-1">
-                  <p className="truncate font-medium">{member.name}</p>
+                  <Link
+                    href={memberPath(member)}
+                    className="block truncate rounded-sm font-medium hover:underline"
+                  >
+                    {member.name}
+                  </Link>
                   <p className="truncate text-sm text-fg-muted">
                     {member.id === project.leadId ? "Project lead" : member.title}
                   </p>

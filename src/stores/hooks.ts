@@ -11,7 +11,8 @@ import {
   useTeamStore,
 } from "./collections";
 import { selectRecord, selectRecords } from "./lib/collection";
-import { commentsOnTask, recentActivity, sortedNotifications, unreadCount } from "./selectors/feed";
+import { usePreferencesStore } from "./preferences";
+import { commentsOnTask, recentActivity, sortedNotifications } from "./selectors/feed";
 import { boardColumns, projectProgress, tasksInProject } from "./selectors/tasks";
 import { activeMembers, sortedProjects } from "./selectors/team";
 import { useWorkspaceStore } from "./workspace";
@@ -130,14 +131,34 @@ export function useComments(taskId: TaskId) {
   return useMemo(() => commentsOnTask(comments, taskId), [comments, taskId]);
 }
 
+/** Leaves out the kinds that are switched off in settings. */
 export function useNotifications() {
   const notifications = useNotificationsStore(selectRecords);
-  return useMemo(() => sortedNotifications(notifications), [notifications]);
+  const wanted = usePreferencesStore((state) => state.notifications);
+  return useMemo(
+    () => sortedNotifications(notifications).filter(({ type }) => wanted[type]),
+    [notifications, wanted],
+  );
 }
 
 export function useUnreadCount(): number {
-  return useNotificationsStore((state) => unreadCount(selectRecords(state)));
+  return useNotifications().filter(({ readAt }) => readAt === null).length;
 }
+
+/** What someone has been doing, newest first. */
+export function useMemberActivity(id: MemberId, limit: number) {
+  const activity = useActivityStore(selectRecords);
+  return useMemo(
+    () =>
+      Object.values(activity)
+        .filter(({ actorId }) => actorId === id)
+        .sort((a, b) => b.createdAt.localeCompare(a.createdAt))
+        .slice(0, limit),
+    [activity, id, limit],
+  );
+}
+
+export const useCommentRecords = () => useCommentsStore(selectRecords);
 
 export function useRecentActivity(projectId?: ProjectId, limit?: number) {
   const activity = useActivityStore(selectRecords);

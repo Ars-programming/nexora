@@ -9,8 +9,10 @@ import { cn } from "@/lib/utils/cn";
 
 /** A search box that keeps the query string up to date. */
 export function SearchFilter({ label, param = "q" }: { label: string; param?: string }) {
-  // Typing shows at once; the query string catches up a moment later.
-  const [text, setText] = useState(useQuery(param));
+  const query = useQuery(param);
+  // Typing shows at once, and the query string catches up a moment later. The rest of the time
+  // the box follows the query string, which other things can change.
+  const [draft, setDraft] = useState<string | null>(null);
   return (
     <div className="relative w-full sm:w-60">
       <Search
@@ -21,10 +23,11 @@ export function SearchFilter({ label, param = "q" }: { label: string; param?: st
         type="search"
         aria-label={label}
         placeholder={label}
-        value={text}
+        value={draft ?? query}
         className="pl-9"
+        onBlur={() => setDraft(null)}
         onChange={(event) => {
-          setText(event.target.value);
+          setDraft(event.target.value);
           setQuery({ [param]: event.target.value });
         }}
       />
@@ -61,16 +64,13 @@ export function SelectFilter<T extends string>({
 }
 
 /** Appears once a filter is on. */
-export function ClearFilters({ params, onClear }: { params: string[]; onClear: () => void }) {
+export function ClearFilters({ params }: { params: string[] }) {
   const query = useSearchParams();
   if (!params.some((param) => query.get(param))) return null;
   return (
     <Button
       variant="ghost"
-      onClick={() => {
-        setQuery(Object.fromEntries(params.map((param) => [param, null])));
-        onClear();
-      }}
+      onClick={() => setQuery(Object.fromEntries(params.map((param) => [param, null])))}
     >
       <X aria-hidden="true" />
       Clear

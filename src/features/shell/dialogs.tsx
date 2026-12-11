@@ -16,6 +16,7 @@ import { closeDialog, resetDemoData, useUiStore } from "@/stores";
 import { ProjectDialog } from "@/features/projects/project-dialog";
 import { TaskDialog } from "@/features/tasks/task-dialog";
 import { TaskDrawer } from "@/features/tasks/task-drawer";
+import { MemberDialog } from "@/features/team/member-dialog";
 import { CommandPalette } from "./command-palette";
 import { navItems } from "./nav";
 
@@ -26,6 +27,7 @@ export function Dialogs() {
       <CommandPalette />
       <ProjectDialog />
       <TaskDialog />
+      <MemberDialog />
       <Suspense>
         <TaskDrawer />
       </Suspense>
