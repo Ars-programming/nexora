@@ -47,3 +47,6 @@ next-env.d.ts
 
 # working files for the design handoff
 /docs/figma-handoff/tools/.scenes/
+
+# working files for the portfolio boards
+/scripts/boards/.captures/
