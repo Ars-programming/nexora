@@ -44,3 +44,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# working files for the design handoff
+/docs/figma-handoff/tools/.scenes/

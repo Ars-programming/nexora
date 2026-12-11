@@ -16,6 +16,9 @@ const eslintConfig = defineConfig([
     "playwright-report/**",
     "test-results/**",
     "blob-report/**",
+    // Runs in Figma, not here.
+    "docs/figma-handoff/figma-plugin/**",
+    "docs/figma-handoff/tools/plugin/**",
   ]),
 ]);
 

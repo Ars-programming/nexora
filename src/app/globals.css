@@ -1,5 +1,9 @@
 @import "tailwindcss";
 
+/* Not part of the app, so their words shouldn't become styles. */
+@source not "../../docs";
+@source not "../../scripts";
+
 @custom-variant dark (&:where(.dark, .dark *));
 
 /*

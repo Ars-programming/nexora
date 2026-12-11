@@ -1,0 +1,1024 @@
+{
+  "collections": [
+    {
+      "name": "Color",
+      "modes": [
+        "Iris Light",
+        "Iris Dark",
+        "Ocean Light",
+        "Ocean Dark",
+        "Emerald Light",
+        "Emerald Dark",
+        "Amber Light",
+        "Amber Dark",
+        "Rose Light",
+        "Rose Dark"
+      ],
+      "variables": [
+        {
+          "name": "surface/background",
+          "type": "COLOR",
+          "valuesByMode": {
+            "Iris Light": "#f8f7f3",
+            "Iris Dark": "#0c0e15",
+            "Ocean Light": "#f8f7f3",
+            "Ocean Dark": "#0c0e15",
+            "Emerald Light": "#f8f7f3",
+            "Emerald Dark": "#0c0e15",
+            "Amber Light": "#f8f7f3",
+            "Amber Dark": "#0c0e15",
+            "Rose Light": "#f8f7f3",
+            "Rose Dark": "#0c0e15"
+          },
+          "source": {
+            "light": "oklch(0.976 0.005 90)",
+            "dark": "oklch(0.165 0.014 268)"
+          }
+        },
+        {
+          "name": "surface/surface-1",
+          "type": "COLOR",
+          "valuesByMode": {
+            "Iris Light": "#fefdfc",
+            "Iris Dark": "#13161d",
+            "Ocean Light": "#fefdfc",
+            "Ocean Dark": "#13161d",
+            "Emerald Light": "#fefdfc",
+            "Emerald Dark": "#13161d",
+            "Amber Light": "#fefdfc",
+            "Amber Dark": "#13161d",
+            "Rose Light": "#fefdfc",
+            "Rose Dark": "#13161d"
+          },
+          "source": {
+            "light": "oklch(0.995 0.002 90)",
+            "dark": "oklch(0.2 0.016 268)"
+          }
+        },
+        {
+          "name": "surface/surface-2",
+          "type": "COLOR",
+          "valuesByMode": {
+            "Iris Light": "#f3f2ed",
+            "Iris Dark": "#1a1e27",
+            "Ocean Light": "#f3f2ed",
+            "Ocean Dark": "#1a1e27",
+            "Emerald Light": "#f3f2ed",
+            "Emerald Dark": "#1a1e27",
+            "Amber Light": "#f3f2ed",
+            "Amber Dark": "#1a1e27",
+            "Rose Light": "#f3f2ed",
+            "Rose Dark": "#1a1e27"
+          },
+          "source": {
+            "light": "oklch(0.96 0.006 90)",
+            "dark": "oklch(0.235 0.018 268)"
+          }
+        },
+        {
+          "name": "surface/surface-3",
+          "type": "COLOR",
+          "valuesByMode": {
+            "Iris Light": "#eae8e3",
+            "Iris Dark": "#252933",
+            "Ocean Light": "#eae8e3",
+            "Ocean Dark": "#252933",
+            "Emerald Light": "#eae8e3",
+            "Emerald Dark": "#252933",
+            "Amber Light": "#eae8e3",
+            "Amber Dark": "#252933",
+            "Rose Light": "#eae8e3",
+            "Rose Dark": "#252933"
+          },
+          "source": {
+            "light": "oklch(0.932 0.008 90)",
+            "dark": "oklch(0.28 0.02 268)"
+          }
+        },
+        {
+          "name": "surface/overlay",
+          "type": "COLOR",
+          "valuesByMode": {
+            "Iris Light": "#13151f6b",
+            "Iris Dark": "#020306ad",
+            "Ocean Light": "#13151f6b",
+            "Ocean Dark": "#020306ad",
+            "Emerald Light": "#13151f6b",
+            "Emerald Dark": "#020306ad",
+            "Amber Light": "#13151f6b",
+            "Amber Dark": "#020306ad",
+            "Rose Light": "#13151f6b",
+            "Rose Dark": "#020306ad"
+          },
+          "source": {
+            "light": "oklch(0.2 0.02 275 / 0.42)",
+            "dark": "oklch(0.1 0.012 268 / 0.68)"
+          }
+        },
+        {
+          "name": "text/fg",
+          "type": "COLOR",
+          "valuesByMode": {
+            "Iris Light": "#171a26",
+            "Iris Dark": "#f2f3f7",
+            "Ocean Light": "#171a26",
+            "Ocean Dark": "#f2f3f7",
+            "Emerald Light": "#171a26",
+            "Emerald Dark": "#f2f3f7",
+            "Amber Light": "#171a26",
+            "Amber Dark": "#f2f3f7",
+            "Rose Light": "#171a26",
+            "Rose Dark": "#f2f3f7"
+          },
+          "source": {
+            "light": "oklch(0.22 0.025 275)",
+            "dark": "oklch(0.965 0.005 268)"
+          }
+        },
+        {
+          "name": "text/fg-muted",
+          "type": "COLOR",
+          "valuesByMode": {
+            "Iris Light": "#4f525f",
+            "Iris Dark": "#b0b4be",
+            "Ocean Light": "#4f525f",
+            "Ocean Dark": "#b0b4be",
+            "Emerald Light": "#4f525f",
+            "Emerald Dark": "#b0b4be",
+            "Amber Light": "#4f525f",
+            "Amber Dark": "#b0b4be",
+            "Rose Light": "#4f525f",
+            "Rose Dark": "#b0b4be"
+          },
+          "source": {
+            "light": "oklch(0.44 0.022 275)",
+            "dark": "oklch(0.77 0.015 268)"
+          }
+        },
+        {
+          "name": "text/fg-subtle",
+          "type": "COLOR",
+          "valuesByMode": {
+            "Iris Light": "#636571",
+            "Iris Dark": "#979ba6",
+            "Ocean Light": "#636571",
+            "Ocean Dark": "#979ba6",
+            "Emerald Light": "#636571",
+            "Emerald Dark": "#979ba6",
+            "Amber Light": "#636571",
+            "Amber Dark": "#979ba6",
+            "Rose Light": "#636571",
+            "Rose Dark": "#979ba6"
+          },
+          "source": {
+            "light": "oklch(0.51 0.018 275)",
+            "dark": "oklch(0.69 0.017 268)"
+          }
+        },
+        {
+          "name": "line/border",
+          "type": "COLOR",
+          "valuesByMode": {
+            "Iris Light": "#dddbd5",
+            "Iris Dark": "#292c36",
+            "Ocean Light": "#dddbd5",
+            "Ocean Dark": "#292c36",
+            "Emerald Light": "#dddbd5",
+            "Emerald Dark": "#292c36",
+            "Amber Light": "#dddbd5",
+            "Amber Dark": "#292c36",
+            "Rose Light": "#dddbd5",
+            "Rose Dark": "#292c36"
+          },
+          "source": {
+            "light": "oklch(0.89 0.008 90)",
+            "dark": "oklch(0.295 0.018 268)"
+          }
+        },
+        {
+          "name": "line/border-strong",
+          "type": "COLOR",
+          "valuesByMode": {
+            "Iris Light": "#868993",
+            "Iris Dark": "#6c717f",
+            "Ocean Light": "#868993",
+            "Ocean Dark": "#6c717f",
+            "Emerald Light": "#868993",
+            "Emerald Dark": "#6c717f",
+            "Amber Light": "#868993",
+            "Amber Dark": "#6c717f",
+            "Rose Light": "#868993",
+            "Rose Dark": "#6c717f"
+          },
+          "source": {
+            "light": "oklch(0.63 0.016 275)",
+            "dark": "oklch(0.55 0.022 268)"
+          }
+        },
+        {
+          "name": "line/ring",
+          "type": "COLOR",
+          "valuesByMode": {
+            "Iris Light": "#5252d8",
+            "Iris Dark": "#8792ff",
+            "Ocean Light": "#006eb3",
+            "Ocean Dark": "#5ea5df",
+            "Emerald Light": "#177c52",
+            "Emerald Dark": "#6bb08c",
+            "Amber Light": "#b66c18",
+            "Amber Dark": "#cf8f43",
+            "Rose Light": "#ba1f5a",
+            "Rose Dark": "#ea7192"
+          },
+          "source": {
+            "light": "var(--accent)",
+            "dark": "var(--accent)"
+          }
+        },
+        {
+          "name": "accent/accent",
+          "type": "COLOR",
+          "valuesByMode": {
+            "Iris Light": "#5252d8",
+            "Iris Dark": "#8792ff",
+            "Ocean Light": "#006eb3",
+            "Ocean Dark": "#5ea5df",
+            "Emerald Light": "#177c52",
+            "Emerald Dark": "#6bb08c",
+            "Amber Light": "#f2a02a",
+            "Amber Dark": "#cf8f43",
+            "Rose Light": "#ba1f5a",
+            "Rose Dark": "#ea7192"
+          },
+          "source": {
+            "light": "oklch(0.52 var(--accent-c) var(--accent-h))",
+            "dark": "oklch(0.7 calc(var(--accent-c) * 0.8) var(--accent-h))"
+          }
+        },
+        {
+          "name": "accent/accent-hover",
+          "type": "COLOR",
+          "valuesByMode": {
+            "Iris Light": "#4641c7",
+            "Iris Dark": "#9aa6ff",
+            "Ocean Light": "#005fa3",
+            "Ocean Dark": "#79b6ea",
+            "Emerald Light": "#006d45",
+            "Emerald Dark": "#84bf9f",
+            "Amber Light": "#e59320",
+            "Amber Dark": "#dca363",
+            "Rose Light": "#a8004c",
+            "Rose Dark": "#f58aa4"
+          },
+          "source": {
+            "light": "oklch(0.47 var(--accent-c) var(--accent-h))",
+            "dark": "oklch(0.755 calc(var(--accent-c) * 0.7) var(--accent-h))"
+          }
+        },
+        {
+          "name": "accent/accent-active",
+          "type": "COLOR",
+          "valuesByMode": {
+            "Iris Light": "#3b30b6",
+            "Iris Dark": "#7781f4",
+            "Ocean Light": "#005093",
+            "Ocean Dark": "#4996d3",
+            "Emerald Light": "#005e37",
+            "Emerald Dark": "#57a17b",
+            "Amber Light": "#d78619",
+            "Amber Dark": "#c17e28",
+            "Rose Light": "#97003f",
+            "Rose Dark": "#dd5e82"
+          },
+          "source": {
+            "light": "oklch(0.42 var(--accent-c) var(--accent-h))",
+            "dark": "oklch(0.65 calc(var(--accent-c) * 0.85) var(--accent-h))"
+          }
+        },
+        {
+          "name": "accent/accent-soft",
+          "type": "COLOR",
+          "valuesByMode": {
+            "Iris Light": "#e7ebff",
+            "Iris Dark": "#23274d",
+            "Ocean Light": "#dcf0ff",
+            "Ocean Dark": "#142e42",
+            "Emerald Light": "#dbf4e6",
+            "Emerald Dark": "#193125",
+            "Amber Light": "#fce9d7",
+            "Amber Dark": "#3c260a",
+            "Rose Light": "#ffe4ea",
+            "Rose Dark": "#461b27"
+          },
+          "source": {
+            "light": "oklch(0.945 0.032 var(--accent-h))",
+            "dark": "oklch(0.29 calc(var(--accent-c) * 0.35) var(--accent-h))"
+          }
+        },
+        {
+          "name": "accent/accent-fg",
+          "type": "COLOR",
+          "valuesByMode": {
+            "Iris Light": "#4644c2",
+            "Iris Dark": "#b3bfff",
+            "Ocean Light": "#005f9f",
+            "Ocean Dark": "#9ecaef",
+            "Emerald Light": "#056c46",
+            "Emerald Dark": "#a6d0b8",
+            "Amber Light": "#7f490c",
+            "Amber Dark": "#e5bc90",
+            "Rose Light": "#a5104d",
+            "Rose Dark": "#f9aabc"
+          },
+          "source": {
+            "light": "oklch(0.47 calc(var(--accent-c) * 0.95) var(--accent-h))",
+            "dark": "oklch(0.82 calc(var(--accent-c) * 0.5) var(--accent-h))"
+          }
+        },
+        {
+          "name": "text/fg-on-accent",
+          "type": "COLOR",
+          "valuesByMode": {
+            "Iris Light": "#fbfbff",
+            "Iris Dark": "#0b0c18",
+            "Ocean Light": "#fbfbff",
+            "Ocean Dark": "#0b0c18",
+            "Emerald Light": "#fbfbff",
+            "Emerald Dark": "#0b0c18",
+            "Amber Light": "#22150a",
+            "Amber Dark": "#0b0c18",
+            "Rose Light": "#fbfbff",
+            "Rose Dark": "#0b0c18"
+          },
+          "source": {
+            "light": "oklch(0.99 0.005 277)",
+            "dark": "oklch(0.16 0.025 277)"
+          }
+        },
+        {
+          "name": "success/success",
+          "type": "COLOR",
+          "valuesByMode": {
+            "Iris Light": "#1c985a",
+            "Iris Dark": "#55c483",
+            "Ocean Light": "#1c985a",
+            "Ocean Dark": "#55c483",
+            "Emerald Light": "#1c985a",
+            "Emerald Dark": "#55c483",
+            "Amber Light": "#1c985a",
+            "Amber Dark": "#55c483",
+            "Rose Light": "#1c985a",
+            "Rose Dark": "#55c483"
+          },
+          "source": {
+            "light": "oklch(0.6 0.14 155)",
+            "dark": "oklch(0.74 0.14 155)"
+          }
+        },
+        {
+          "name": "success/success-soft",
+          "type": "COLOR",
+          "valuesByMode": {
+            "Iris Light": "#d9f5e1",
+            "Iris Dark": "#152f1f",
+            "Ocean Light": "#d9f5e1",
+            "Ocean Dark": "#152f1f",
+            "Emerald Light": "#d9f5e1",
+            "Emerald Dark": "#152f1f",
+            "Amber Light": "#d9f5e1",
+            "Amber Dark": "#152f1f",
+            "Rose Light": "#d9f5e1",
+            "Rose Dark": "#152f1f"
+          },
+          "source": {
+            "light": "oklch(0.945 0.04 155)",
+            "dark": "oklch(0.28 0.045 155)"
+          }
+        },
+        {
+          "name": "success/success-fg",
+          "type": "COLOR",
+          "valuesByMode": {
+            "Iris Light": "#0e5f36",
+            "Iris Dark": "#84dfa5",
+            "Ocean Light": "#0e5f36",
+            "Ocean Dark": "#84dfa5",
+            "Emerald Light": "#0e5f36",
+            "Emerald Dark": "#84dfa5",
+            "Amber Light": "#0e5f36",
+            "Amber Dark": "#84dfa5",
+            "Rose Light": "#0e5f36",
+            "Rose Dark": "#84dfa5"
+          },
+          "source": {
+            "light": "oklch(0.43 0.1 155)",
+            "dark": "oklch(0.83 0.12 155)"
+          }
+        },
+        {
+          "name": "warning/warning",
+          "type": "COLOR",
+          "valuesByMode": {
+            "Iris Light": "#df911a",
+            "Iris Dark": "#edb345",
+            "Ocean Light": "#df911a",
+            "Ocean Dark": "#edb345",
+            "Emerald Light": "#df911a",
+            "Emerald Dark": "#edb345",
+            "Amber Light": "#df911a",
+            "Amber Dark": "#edb345",
+            "Rose Light": "#df911a",
+            "Rose Dark": "#edb345"
+          },
+          "source": {
+            "light": "oklch(0.72 0.15 70)",
+            "dark": "oklch(0.8 0.14 80)"
+          }
+        },
+        {
+          "name": "warning/warning-soft",
+          "type": "COLOR",
+          "valuesByMode": {
+            "Iris Light": "#feedc9",
+            "Iris Dark": "#3c2a0e",
+            "Ocean Light": "#feedc9",
+            "Ocean Dark": "#3c2a0e",
+            "Emerald Light": "#feedc9",
+            "Emerald Dark": "#3c2a0e",
+            "Amber Light": "#feedc9",
+            "Amber Dark": "#3c2a0e",
+            "Rose Light": "#feedc9",
+            "Rose Dark": "#3c2a0e"
+          },
+          "source": {
+            "light": "oklch(0.95 0.05 85)",
+            "dark": "oklch(0.3 0.05 75)"
+          }
+        },
+        {
+          "name": "warning/warning-fg",
+          "type": "COLOR",
+          "valuesByMode": {
+            "Iris Light": "#7d4a07",
+            "Iris Dark": "#f2cc7a",
+            "Ocean Light": "#7d4a07",
+            "Ocean Dark": "#f2cc7a",
+            "Emerald Light": "#7d4a07",
+            "Emerald Dark": "#f2cc7a",
+            "Amber Light": "#7d4a07",
+            "Amber Dark": "#f2cc7a",
+            "Rose Light": "#7d4a07",
+            "Rose Dark": "#f2cc7a"
+          },
+          "source": {
+            "light": "oklch(0.46 0.1 65)",
+            "dark": "oklch(0.86 0.11 85)"
+          }
+        },
+        {
+          "name": "danger/danger",
+          "type": "COLOR",
+          "valuesByMode": {
+            "Iris Light": "#c9222b",
+            "Iris Dark": "#f2696a",
+            "Ocean Light": "#c9222b",
+            "Ocean Dark": "#f2696a",
+            "Emerald Light": "#c9222b",
+            "Emerald Dark": "#f2696a",
+            "Amber Light": "#c9222b",
+            "Amber Dark": "#f2696a",
+            "Rose Light": "#c9222b",
+            "Rose Dark": "#f2696a"
+          },
+          "source": {
+            "light": "oklch(0.54 0.2 25)",
+            "dark": "oklch(0.69 0.17 22)"
+          }
+        },
+        {
+          "name": "danger/danger-hover",
+          "type": "COLOR",
+          "valuesByMode": {
+            "Iris Light": "#b31220",
+            "Iris Dark": "#fb817f",
+            "Ocean Light": "#b31220",
+            "Ocean Dark": "#fb817f",
+            "Emerald Light": "#b31220",
+            "Emerald Dark": "#fb817f",
+            "Amber Light": "#b31220",
+            "Amber Dark": "#fb817f",
+            "Rose Light": "#b31220",
+            "Rose Dark": "#fb817f"
+          },
+          "source": {
+            "light": "oklch(0.49 0.19 25)",
+            "dark": "oklch(0.74 0.15 22)"
+          }
+        },
+        {
+          "name": "danger/danger-active",
+          "type": "COLOR",
+          "valuesByMode": {
+            "Iris Light": "#9b0f1b",
+            "Iris Dark": "#e8575b",
+            "Ocean Light": "#9b0f1b",
+            "Ocean Dark": "#e8575b",
+            "Emerald Light": "#9b0f1b",
+            "Emerald Dark": "#e8575b",
+            "Amber Light": "#9b0f1b",
+            "Amber Dark": "#e8575b",
+            "Rose Light": "#9b0f1b",
+            "Rose Dark": "#e8575b"
+          },
+          "source": {
+            "light": "oklch(0.44 0.17 25)",
+            "dark": "oklch(0.65 0.18 22)"
+          }
+        },
+        {
+          "name": "danger/danger-soft",
+          "type": "COLOR",
+          "valuesByMode": {
+            "Iris Light": "#ffe5e4",
+            "Iris Dark": "#481b1c",
+            "Ocean Light": "#ffe5e4",
+            "Ocean Dark": "#481b1c",
+            "Emerald Light": "#ffe5e4",
+            "Emerald Dark": "#481b1c",
+            "Amber Light": "#ffe5e4",
+            "Amber Dark": "#481b1c",
+            "Rose Light": "#ffe5e4",
+            "Rose Dark": "#481b1c"
+          },
+          "source": {
+            "light": "oklch(0.945 0.03 20)",
+            "dark": "oklch(0.29 0.07 20)"
+          }
+        },
+        {
+          "name": "danger/danger-fg",
+          "type": "COLOR",
+          "valuesByMode": {
+            "Iris Light": "#b32228",
+            "Iris Dark": "#feaaa9",
+            "Ocean Light": "#b32228",
+            "Ocean Dark": "#feaaa9",
+            "Emerald Light": "#b32228",
+            "Emerald Dark": "#feaaa9",
+            "Amber Light": "#b32228",
+            "Amber Dark": "#feaaa9",
+            "Rose Light": "#b32228",
+            "Rose Dark": "#feaaa9"
+          },
+          "source": {
+            "light": "oklch(0.5 0.18 25)",
+            "dark": "oklch(0.82 0.1 20)"
+          }
+        },
+        {
+          "name": "text/fg-on-danger",
+          "type": "COLOR",
+          "valuesByMode": {
+            "Iris Light": "#fffbfa",
+            "Iris Dark": "#170908",
+            "Ocean Light": "#fffbfa",
+            "Ocean Dark": "#170908",
+            "Emerald Light": "#fffbfa",
+            "Emerald Dark": "#170908",
+            "Amber Light": "#fffbfa",
+            "Amber Dark": "#170908",
+            "Rose Light": "#fffbfa",
+            "Rose Dark": "#170908"
+          },
+          "source": {
+            "light": "oklch(0.99 0.005 25)",
+            "dark": "oklch(0.16 0.025 22)"
+          }
+        },
+        {
+          "name": "info/info",
+          "type": "COLOR",
+          "valuesByMode": {
+            "Iris Light": "#0c82bf",
+            "Iris Dark": "#55aee8",
+            "Ocean Light": "#0c82bf",
+            "Ocean Dark": "#55aee8",
+            "Emerald Light": "#0c82bf",
+            "Emerald Dark": "#55aee8",
+            "Amber Light": "#0c82bf",
+            "Amber Dark": "#55aee8",
+            "Rose Light": "#0c82bf",
+            "Rose Dark": "#55aee8"
+          },
+          "source": {
+            "light": "oklch(0.58 0.13 240)",
+            "dark": "oklch(0.72 0.12 240)"
+          }
+        },
+        {
+          "name": "info/info-soft",
+          "type": "COLOR",
+          "valuesByMode": {
+            "Iris Light": "#dcf0ff",
+            "Iris Dark": "#112b40",
+            "Ocean Light": "#dcf0ff",
+            "Ocean Dark": "#112b40",
+            "Emerald Light": "#dcf0ff",
+            "Emerald Dark": "#112b40",
+            "Amber Light": "#dcf0ff",
+            "Amber Dark": "#112b40",
+            "Rose Light": "#dcf0ff",
+            "Rose Dark": "#112b40"
+          },
+          "source": {
+            "light": "oklch(0.945 0.03 240)",
+            "dark": "oklch(0.28 0.05 245)"
+          }
+        },
+        {
+          "name": "info/info-fg",
+          "type": "COLOR",
+          "valuesByMode": {
+            "Iris Light": "#075a8e",
+            "Iris Dark": "#94cff9",
+            "Ocean Light": "#075a8e",
+            "Ocean Dark": "#94cff9",
+            "Emerald Light": "#075a8e",
+            "Emerald Dark": "#94cff9",
+            "Amber Light": "#075a8e",
+            "Amber Dark": "#94cff9",
+            "Rose Light": "#075a8e",
+            "Rose Dark": "#94cff9"
+          },
+          "source": {
+            "light": "oklch(0.45 0.11 245)",
+            "dark": "oklch(0.83 0.085 240)"
+          }
+        },
+        {
+          "name": "priority/priority-urgent",
+          "type": "COLOR",
+          "valuesByMode": {
+            "Iris Light": "#c9222b",
+            "Iris Dark": "#f66c6d",
+            "Ocean Light": "#c9222b",
+            "Ocean Dark": "#f66c6d",
+            "Emerald Light": "#c9222b",
+            "Emerald Dark": "#f66c6d",
+            "Amber Light": "#c9222b",
+            "Amber Dark": "#f66c6d",
+            "Rose Light": "#c9222b",
+            "Rose Dark": "#f66c6d"
+          },
+          "source": {
+            "light": "oklch(0.54 0.2 25)",
+            "dark": "oklch(0.7 0.17 22)"
+          }
+        },
+        {
+          "name": "priority/priority-high",
+          "type": "COLOR",
+          "valuesByMode": {
+            "Iris Light": "#c46016",
+            "Iris Dark": "#f49d4f",
+            "Ocean Light": "#c46016",
+            "Ocean Dark": "#f49d4f",
+            "Emerald Light": "#c46016",
+            "Emerald Dark": "#f49d4f",
+            "Amber Light": "#c46016",
+            "Amber Dark": "#f49d4f",
+            "Rose Light": "#c46016",
+            "Rose Dark": "#f49d4f"
+          },
+          "source": {
+            "light": "oklch(0.6 0.15 50)",
+            "dark": "oklch(0.77 0.14 60)"
+          }
+        },
+        {
+          "name": "priority/priority-medium",
+          "type": "COLOR",
+          "valuesByMode": {
+            "Iris Light": "#297ab6",
+            "Iris Dark": "#55aee8",
+            "Ocean Light": "#297ab6",
+            "Ocean Dark": "#55aee8",
+            "Emerald Light": "#297ab6",
+            "Emerald Dark": "#55aee8",
+            "Amber Light": "#297ab6",
+            "Amber Dark": "#55aee8",
+            "Rose Light": "#297ab6",
+            "Rose Dark": "#55aee8"
+          },
+          "source": {
+            "light": "oklch(0.56 0.12 245)",
+            "dark": "oklch(0.72 0.12 240)"
+          }
+        },
+        {
+          "name": "priority/priority-low",
+          "type": "COLOR",
+          "valuesByMode": {
+            "Iris Light": "#6e717e",
+            "Iris Dark": "#8a8f9c",
+            "Ocean Light": "#6e717e",
+            "Ocean Dark": "#8a8f9c",
+            "Emerald Light": "#6e717e",
+            "Emerald Dark": "#8a8f9c",
+            "Amber Light": "#6e717e",
+            "Amber Dark": "#8a8f9c",
+            "Rose Light": "#6e717e",
+            "Rose Dark": "#8a8f9c"
+          },
+          "source": {
+            "light": "oklch(0.55 0.02 275)",
+            "dark": "oklch(0.65 0.02 268)"
+          }
+        },
+        {
+          "name": "chart/chart-1",
+          "type": "COLOR",
+          "valuesByMode": {
+            "Iris Light": "#5252d8",
+            "Iris Dark": "#8082f7",
+            "Ocean Light": "#5252d8",
+            "Ocean Dark": "#8082f7",
+            "Emerald Light": "#5252d8",
+            "Emerald Dark": "#8082f7",
+            "Amber Light": "#5252d8",
+            "Amber Dark": "#8082f7",
+            "Rose Light": "#5252d8",
+            "Rose Dark": "#8082f7"
+          },
+          "source": {
+            "light": "oklch(0.52 0.2 277)",
+            "dark": "oklch(0.66 0.17 280)"
+          }
+        },
+        {
+          "name": "chart/chart-2",
+          "type": "COLOR",
+          "valuesByMode": {
+            "Iris Light": "#009a9b",
+            "Iris Dark": "#27b0b0",
+            "Ocean Light": "#009a9b",
+            "Ocean Dark": "#27b0b0",
+            "Emerald Light": "#009a9b",
+            "Emerald Dark": "#27b0b0",
+            "Amber Light": "#009a9b",
+            "Amber Dark": "#27b0b0",
+            "Rose Light": "#009a9b",
+            "Rose Dark": "#27b0b0"
+          },
+          "source": {
+            "light": "oklch(0.62 0.11 195)",
+            "dark": "oklch(0.69 0.11 195)"
+          }
+        },
+        {
+          "name": "chart/chart-3",
+          "type": "COLOR",
+          "valuesByMode": {
+            "Iris Light": "#ca791d",
+            "Iris Dark": "#d38824",
+            "Ocean Light": "#ca791d",
+            "Ocean Dark": "#d38824",
+            "Emerald Light": "#ca791d",
+            "Emerald Dark": "#d38824",
+            "Amber Light": "#ca791d",
+            "Amber Dark": "#d38824",
+            "Rose Light": "#ca791d",
+            "Rose Dark": "#d38824"
+          },
+          "source": {
+            "light": "oklch(0.65 0.14 62)",
+            "dark": "oklch(0.69 0.14 68)"
+          }
+        },
+        {
+          "name": "chart/chart-4",
+          "type": "COLOR",
+          "valuesByMode": {
+            "Iris Light": "#c32e85",
+            "Iris Dark": "#db509c",
+            "Ocean Light": "#c32e85",
+            "Ocean Dark": "#db509c",
+            "Emerald Light": "#c32e85",
+            "Emerald Dark": "#db509c",
+            "Amber Light": "#c32e85",
+            "Amber Dark": "#db509c",
+            "Rose Light": "#c32e85",
+            "Rose Dark": "#db509c"
+          },
+          "source": {
+            "light": "oklch(0.56 0.2 350)",
+            "dark": "oklch(0.64 0.19 350)"
+          }
+        },
+        {
+          "name": "chart/chart-5",
+          "type": "COLOR",
+          "valuesByMode": {
+            "Iris Light": "#0089ca",
+            "Iris Dark": "#2b8ecd",
+            "Ocean Light": "#0089ca",
+            "Ocean Dark": "#2b8ecd",
+            "Emerald Light": "#0089ca",
+            "Emerald Dark": "#2b8ecd",
+            "Amber Light": "#0089ca",
+            "Amber Dark": "#2b8ecd",
+            "Rose Light": "#0089ca",
+            "Rose Dark": "#2b8ecd"
+          },
+          "source": {
+            "light": "oklch(0.6 0.14 240)",
+            "dark": "oklch(0.62 0.13 242)"
+          }
+        },
+        {
+          "name": "chart/chart-6",
+          "type": "COLOR",
+          "valuesByMode": {
+            "Iris Light": "#21914e",
+            "Iris Dark": "#41aa66",
+            "Ocean Light": "#21914e",
+            "Ocean Dark": "#41aa66",
+            "Emerald Light": "#21914e",
+            "Emerald Dark": "#41aa66",
+            "Amber Light": "#21914e",
+            "Amber Dark": "#41aa66",
+            "Rose Light": "#21914e",
+            "Rose Dark": "#41aa66"
+          },
+          "source": {
+            "light": "oklch(0.58 0.14 152)",
+            "dark": "oklch(0.66 0.14 152)"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Spacing",
+      "modes": ["Value"],
+      "variables": [
+        {
+          "name": "spacing/1",
+          "type": "FLOAT",
+          "valuesByMode": {
+            "Value": 4
+          }
+        },
+        {
+          "name": "spacing/2",
+          "type": "FLOAT",
+          "valuesByMode": {
+            "Value": 8
+          }
+        },
+        {
+          "name": "spacing/3",
+          "type": "FLOAT",
+          "valuesByMode": {
+            "Value": 12
+          }
+        },
+        {
+          "name": "spacing/4",
+          "type": "FLOAT",
+          "valuesByMode": {
+            "Value": 16
+          }
+        },
+        {
+          "name": "spacing/5",
+          "type": "FLOAT",
+          "valuesByMode": {
+            "Value": 20
+          }
+        },
+        {
+          "name": "spacing/6",
+          "type": "FLOAT",
+          "valuesByMode": {
+            "Value": 24
+          }
+        },
+        {
+          "name": "spacing/8",
+          "type": "FLOAT",
+          "valuesByMode": {
+            "Value": 32
+          }
+        },
+        {
+          "name": "spacing/10",
+          "type": "FLOAT",
+          "valuesByMode": {
+            "Value": 40
+          }
+        },
+        {
+          "name": "spacing/12",
+          "type": "FLOAT",
+          "valuesByMode": {
+            "Value": 48
+          }
+        },
+        {
+          "name": "spacing/16",
+          "type": "FLOAT",
+          "valuesByMode": {
+            "Value": 64
+          }
+        }
+      ]
+    },
+    {
+      "name": "Radius",
+      "modes": ["Value"],
+      "variables": [
+        {
+          "name": "radius/sm",
+          "type": "FLOAT",
+          "valuesByMode": {
+            "Value": 6
+          }
+        },
+        {
+          "name": "radius/md",
+          "type": "FLOAT",
+          "valuesByMode": {
+            "Value": 10
+          }
+        },
+        {
+          "name": "radius/lg",
+          "type": "FLOAT",
+          "valuesByMode": {
+            "Value": 14
+          }
+        }
+      ]
+    }
+  ],
+  "textStyles": {
+    "xs": {
+      "size": 12,
+      "lineHeight": 16,
+      "letterSpacing": "0"
+    },
+    "sm": {
+      "size": 13,
+      "lineHeight": 20,
+      "letterSpacing": "0"
+    },
+    "base": {
+      "size": 14,
+      "lineHeight": 21,
+      "letterSpacing": "0"
+    },
+    "md": {
+      "size": 16,
+      "lineHeight": 24,
+      "letterSpacing": "0"
+    },
+    "lg": {
+      "size": 20,
+      "lineHeight": 28,
+      "letterSpacing": "-0.015em"
+    },
+    "xl": {
+      "size": 24,
+      "lineHeight": 32,
+      "letterSpacing": "-0.02em"
+    },
+    "2xl": {
+      "size": 30,
+      "lineHeight": 36,
+      "letterSpacing": "-0.025em"
+    },
+    "3xl": {
+      "size": 36,
+      "lineHeight": 40,
+      "letterSpacing": "-0.03em"
+    }
+  },
+  "effectStyles": {
+    "light": {
+      "sm": "0 1px 2px oklch(0.3 0.03 275 / 0.06), 0 1px 1px oklch(0.3 0.03 275 / 0.04)",
+      "md": "0 8px 24px -6px oklch(0.3 0.03 275 / 0.16), 0 2px 6px oklch(0.3 0.03 275 / 0.06)",
+      "lg": "0 28px 64px -16px oklch(0.3 0.03 275 / 0.28), 0 6px 16px oklch(0.3 0.03 275 / 0.08)"
+    },
+    "dark": {
+      "sm": "0 1px 2px oklch(0 0 0 / 0.3), 0 0 0 0 transparent",
+      "md": "0 10px 28px -6px oklch(0 0 0 / 0.55), 0 2px 6px oklch(0 0 0 / 0.3)",
+      "lg": "0 32px 72px -16px oklch(0 0 0 / 0.75), 0 6px 18px oklch(0 0 0 / 0.35)"
+    }
+  },
+  "motion": {
+    "fast": "120ms",
+    "base": "200ms",
+    "slow": "320ms",
+    "easing": "cubic-bezier(0.16, 1, 0.3, 1)"
+  }
+}
