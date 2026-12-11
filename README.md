@@ -76,6 +76,7 @@ their picture. Nothing else needs configuring.
 | `npm run test:watch` | Run the unit tests as files change          |
 | `npm run test:e2e`   | Run the browser tests on desktop and mobile |
 | `npm run format`     | Format the code                             |
+| `npm run boards`     | Make the design boards again                |
 
 The first time you run the browser tests, get the browser with `npx playwright install chromium`.
 
@@ -113,6 +114,12 @@ Some choices worth a look:
   the back button work.
 - **Design tokens.** Colors are OKLCH variables, so one hue recolors the whole interface in both
   themes. The UI kit is at `/dev/ui`.
+
+## Design
+
+[Nine boards](public/portfolio/nexora/figma-boards) present the design, and
+[the design handoff](docs/figma-handoff) has its screens, tokens, and specs, with a plugin that
+rebuilds it in Figma.
 
 ## Quality
 
