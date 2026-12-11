@@ -16,7 +16,7 @@ import {
 } from "@/lib/schemas";
 import { nowTimestamp } from "@/lib/utils/dates";
 import { createId } from "@/lib/utils/id";
-import { getRecord, type Transaction } from "./database";
+import { getRecord, type Deleted, type Transaction } from "./database";
 import { ApiError, invalidField, validate } from "./errors";
 import { logActivity } from "./log";
 import { checkVersion, mutate, query, type Mutation, type RequestOptions } from "./request";
@@ -126,14 +126,14 @@ export function move(
   );
 }
 
-export function remove(id: TaskId, options?: RequestOptions): Promise<Mutation<null>> {
+export function remove(id: TaskId, options?: RequestOptions): Promise<Mutation<Deleted>> {
   return mutate(
     "tasks.remove",
     (tx) => {
       const { projectId, title } = tx.get("tasks", id);
       removeTask(tx, id);
       logActivity(tx, { type: "task-deleted", projectId, title });
-      return null;
+      return tx.removed();
     },
     options,
   );

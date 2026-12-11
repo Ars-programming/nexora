@@ -22,6 +22,9 @@ export type ChangeSet = {
   [C in CollectionName]?: { upserted: Entities[C][]; removed: string[] };
 };
 
+/** Records that were deleted, kept so that they can be restored. */
+export type Deleted = { readonly [C in CollectionName]?: readonly Entities[C][] };
+
 let current: { snapshot: Snapshot; raw: string | null } | null = null;
 let notice: StorageNotice | null = null;
 
@@ -87,12 +90,14 @@ type Draft = { [C in CollectionName]: Record<string, Entities[C]> };
 
 export class Transaction {
   readonly currentUserId: Database["currentUserId"];
+  readonly #original: Omit<Database, "currentUserId">;
   readonly #draft: Draft;
   readonly #touched = new Map<CollectionName, Set<string>>();
 
   constructor(db: Database) {
     const { currentUserId, ...collections } = db;
     this.currentUserId = currentUserId;
+    this.#original = collections;
     // Copies the collections but shares the records, which are never edited in place.
     this.#draft = Object.fromEntries(
       collectionNames.map((name) => [name, { ...collections[name] }]),
@@ -137,6 +142,21 @@ export class Transaction {
         ];
       }),
     ) as ChangeSet;
+  }
+
+  /** Every record removed so far, as it was. Passing this to `restore` brings them back. */
+  removed(): Deleted {
+    return Object.fromEntries(
+      [...this.#touched].map(([collection, ids]) => {
+        const before: Record<string, unknown> = this.#original[collection];
+        return [
+          collection,
+          [...ids]
+            .filter((id) => id in before && !this.has(collection, id))
+            .map((id) => before[id]),
+        ];
+      }),
+    ) as Deleted;
   }
 
   result(): Database {

@@ -1,9 +1,9 @@
-import { api, toApiError } from "@/lib/api";
+import { api, toApiError, type Deleted } from "@/lib/api";
 import type { Workspace } from "@/lib/api/workspace";
 import { collectionNames, type Records } from "@/lib/schemas";
 import { collectionStores } from "../collections";
 import type { CollectionStore } from "../lib/collection";
-import { queue } from "../lib/mutation";
+import { queue, runMutation } from "../lib/mutation";
 import { useWorkspaceStore } from "../workspace";
 
 let loading: Promise<void> | null = null;
@@ -45,6 +45,11 @@ export function resetDemoData(): Promise<void> {
       throw toApiError(error);
     }
   });
+}
+
+/** Undoes a delete. */
+export async function restoreDeleted(deleted: Deleted): Promise<void> {
+  await runMutation({ key: "restore", request: () => api.workspace.restore(deleted) });
 }
 
 function showWorkspace({ database, notice }: Workspace): void {

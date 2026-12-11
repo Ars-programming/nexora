@@ -96,16 +96,24 @@ test("has a menu on small screens", async ({ page, isMobile }) => {
   await expect(menu).toBeHidden();
 });
 
-for (const colorScheme of ["light", "dark"] as const) {
-  for (const width of [375, 768, 1440]) {
-    test(`fits and is accessible at ${width}px (${colorScheme})`, async ({ page }) => {
-      await page.emulateMedia({ colorScheme, reducedMotion: "reduce" });
-      await page.setViewportSize({ width, height: 900 });
-      const errors = collectErrors(page);
-      await open(page, "/dashboard");
-      await expectNoOverflow(page);
-      await expectAccessible(page);
-      expect(errors).toEqual([]);
-    });
+const pages = ["/dashboard", "/projects", "/projects/chk"];
+
+for (const path of pages) {
+  for (const colorScheme of ["light", "dark"] as const) {
+    for (const width of [375, 768, 1440]) {
+      test(`${path} fits and is accessible at ${width}px (${colorScheme})`, async ({
+        page,
+        isMobile,
+      }) => {
+        test.skip(isMobile && width !== 375, "The desktop browser covers the larger sizes");
+        await page.emulateMedia({ colorScheme, reducedMotion: "reduce" });
+        await page.setViewportSize({ width, height: 900 });
+        const errors = collectErrors(page);
+        await open(page, path);
+        await expectNoOverflow(page);
+        await expectAccessible(page);
+        expect(errors).toEqual([]);
+      });
+    }
   }
 }

@@ -1,4 +1,4 @@
-import { api, validate } from "@/lib/api";
+import { api, validate, type Deleted } from "@/lib/api";
 import { buildProject, patchProject } from "@/lib/domain/project";
 import {
   createProjectSchema,
@@ -51,9 +51,9 @@ export async function updateProject(id: ProjectId, input: UpdateProjectInput): P
 }
 
 /** Deletes the project and everything in it. */
-export async function deleteProject(id: ProjectId): Promise<void> {
+export async function deleteProject(id: ProjectId): Promise<Deleted> {
   requireRecord("projects", id);
-  await runMutation({
+  return runMutation({
     key: projectQueue(id),
     optimistic: [
       { collection: "projects", apply: dropRecords((project) => project.id === id) },

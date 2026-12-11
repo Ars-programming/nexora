@@ -28,6 +28,33 @@ export function useProjects() {
   return useMemo(() => sortedProjects(records), [records]);
 }
 
+/** Projects that aren't archived. */
+export function useActiveProjects() {
+  const projects = useProjects();
+  return useMemo(() => projects.filter(({ archived }) => !archived), [projects]);
+}
+
+/** Looks a project up by the key in its address. Capital letters don't matter. */
+export function useProjectByKey(key: string) {
+  const projects = useProjects();
+  return projects.find((project) => project.key === key.toUpperCase());
+}
+
+/** Tasks in projects that aren't archived. */
+export function useActiveTasks() {
+  const tasks = useTasksStore(selectRecords);
+  const projects = useProjectsStore(selectRecords);
+  return useMemo(
+    () => Object.values(tasks).filter((task) => projects[task.projectId]?.archived === false),
+    [tasks, projects],
+  );
+}
+
+/** Every record of a kind, for looking things up by ID. */
+export const useProjectRecords = () => useProjectsStore(selectRecords);
+export const useTaskRecords = () => useTasksStore(selectRecords);
+export const useMemberRecords = () => useTeamStore(selectRecords);
+
 export function useProject(id: ProjectId) {
   return useProjectsStore(selectRecord(id));
 }

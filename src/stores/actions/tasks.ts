@@ -1,4 +1,4 @@
-import { api, validate } from "@/lib/api";
+import { api, validate, type Deleted } from "@/lib/api";
 import { buildTask, moveTask as planMove, patchTask } from "@/lib/domain/task";
 import {
   createTaskSchema,
@@ -88,9 +88,9 @@ export async function moveTask(id: TaskId, input: MoveTaskInput): Promise<Task> 
   });
 }
 
-export async function deleteTask(id: TaskId): Promise<void> {
+export async function deleteTask(id: TaskId): Promise<Deleted> {
   const task = requireRecord("tasks", id);
-  await runMutation({
+  return runMutation({
     key: projectQueue(task.projectId),
     optimistic: [{ collection: "tasks", apply: dropRecords((item) => item.id === id) }],
     request: () => api.tasks.remove(id),

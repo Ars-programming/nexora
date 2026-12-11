@@ -9,6 +9,7 @@ export * from "./hooks";
 export { selectRecord, selectRecords } from "./lib/collection";
 export * from "./preferences";
 export * from "./selectors/feed";
+export * from "./selectors/metrics";
 export * from "./selectors/tasks";
 export * from "./selectors/team";
 export * from "./ui";

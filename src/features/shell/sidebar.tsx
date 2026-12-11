@@ -6,8 +6,10 @@ import { usePathname } from "next/navigation";
 import type { ComponentProps, ReactNode } from "react";
 import { LogoMark } from "@/components/layout/logo-mark";
 import { Tooltip } from "@/components/ui";
+import { ProjectDot } from "@/features/projects/project-badges";
+import { projectPath } from "@/lib/routes";
 import { cn } from "@/lib/utils/cn";
-import { updatePreferences, usePreferencesStore } from "@/stores";
+import { updatePreferences, useActiveProjects, usePreferencesStore } from "@/stores";
 import { isCurrent, navItems } from "./nav";
 
 /** Hidden by sight alone in the narrow sidebar, so screen readers still hear it. */
@@ -21,6 +23,7 @@ const rowStyles =
 export function Sidebar() {
   const pathname = usePathname();
   const isCollapsed = usePreferencesStore((state) => state.sidebarCollapsed);
+  const projects = useActiveProjects();
 
   return (
     <aside
@@ -46,6 +49,33 @@ export function Sidebar() {
             </li>
           ))}
         </ul>
+        {projects.length > 0 ? (
+          <>
+            <h2
+              className={cn(
+                labelStyles,
+                "xl:px-2.5 xl:pt-6 xl:pb-2 xl:text-xs xl:font-medium xl:text-fg-subtle",
+              )}
+            >
+              Projects
+            </h2>
+            <ul className="grid gap-0.5 max-xl:mt-4 max-xl:border-t max-xl:border-border max-xl:pt-4">
+              {projects.map((project) => (
+                <li key={project.id}>
+                  <SidebarLink
+                    href={projectPath(project)}
+                    label={project.name}
+                    isCurrent={isCurrent(projectPath(project), pathname)}
+                  >
+                    <span className="grid size-4.5 shrink-0 place-items-center">
+                      <ProjectDot color={project.color} />
+                    </span>
+                  </SidebarLink>
+                </li>
+              ))}
+            </ul>
+          </>
+        ) : null}
       </nav>
 
       <div className="hidden border-t border-border p-3 xl:block">

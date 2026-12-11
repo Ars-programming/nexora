@@ -1,12 +1,21 @@
 "use client";
 
 import { Command } from "cmdk";
-import { Keyboard, Palette, RotateCcw, Search, type LucideIcon } from "lucide-react";
+import {
+  FolderKanban,
+  FolderPlus,
+  Keyboard,
+  Palette,
+  RotateCcw,
+  Search,
+  type LucideIcon,
+} from "lucide-react";
 import { useTheme } from "next-themes";
 import { useRouter } from "next/navigation";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui";
 import { accents } from "@/lib/design/accents";
-import { closeDialog, openDialog, updatePreferences, useUiStore } from "@/stores";
+import { projectPath } from "@/lib/routes";
+import { closeDialog, openDialog, updatePreferences, useProjects, useUiStore } from "@/stores";
 import { navItems } from "./nav";
 import { themes } from "./user-menu";
 
@@ -28,12 +37,21 @@ export function CommandPalette() {
 const groupStyles =
   "[&_[cmdk-group-heading]]:px-2 [&_[cmdk-group-heading]]:py-1.5 [&_[cmdk-group-heading]]:text-xs [&_[cmdk-group-heading]]:font-medium [&_[cmdk-group-heading]]:text-fg-subtle";
 
+/** Finds items with every word typed. Guessing at scattered letters surprises people. */
+function matchWords(value: string, search: string): number {
+  const text = value.toLowerCase();
+  const words = search.toLowerCase().split(/\s+/).filter(Boolean);
+  if (!words.every((word) => text.includes(word))) return 0;
+  return words.every((word) => ` ${text}`.includes(` ${word}`)) ? 1 : 0.5;
+}
+
 function PaletteContent() {
   const router = useRouter();
   const { setTheme } = useTheme();
+  const projects = useProjects();
 
   return (
-    <Command label="Command palette" loop className="flex min-h-0 flex-col">
+    <Command label="Command palette" loop filter={matchWords} className="flex min-h-0 flex-col">
       <div className="flex items-center gap-3 border-b border-border px-4 pr-14">
         <Search aria-hidden="true" className="size-4 shrink-0 text-fg-subtle" />
         <Command.Input
@@ -56,6 +74,30 @@ function PaletteContent() {
               onSelect={() => router.push(href)}
             >
               {label}
+            </PaletteItem>
+          ))}
+        </Command.Group>
+
+        <Command.Group heading="Create" className={groupStyles}>
+          <PaletteItem
+            icon={FolderPlus}
+            value="New project"
+            onSelect={() => openDialog({ type: "project" })}
+          >
+            New project
+          </PaletteItem>
+        </Command.Group>
+
+        <Command.Group heading="Projects" className={groupStyles}>
+          {projects.map((project) => (
+            <PaletteItem
+              key={project.id}
+              icon={FolderKanban}
+              value={`${project.name} ${project.key}`}
+              hint={project.key}
+              onSelect={() => router.push(projectPath(project))}
+            >
+              {project.name}
             </PaletteItem>
           ))}
         </Command.Group>

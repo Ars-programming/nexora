@@ -10,7 +10,7 @@ import * as workspace from "./workspace";
 export const api = { activity, comments, members, notifications, projects, tasks, workspace };
 
 export { ApiError, toApiError, validate, type ApiErrorCode } from "./errors";
-export type { ChangeSet } from "./database";
+export type { ChangeSet, Deleted } from "./database";
 export type { Mutation } from "./request";
 export { configureSimulation, failNext, resetSimulation } from "./simulation";
 export { STORAGE_KEY, type StorageNotice } from "./storage";

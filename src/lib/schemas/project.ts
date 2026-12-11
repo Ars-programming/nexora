@@ -20,6 +20,8 @@ const editable = z.object({
   memberIds: z.array(memberIdSchema).min(1, "Add at least one person."),
   startDate: dateSchema,
   dueDate: dateSchema,
+  /** Out of the way, but not deleted. */
+  archived: z.boolean(),
 });
 
 /** Prefixes every task key: "CHK" gives "CHK-12". */
@@ -32,6 +34,8 @@ const keySchema = z
 const projectShape = editable.extend({
   id: projectIdSchema,
   key: keySchema,
+  // Data saved before projects could be archived has no value here.
+  archived: editable.shape.archived.default(false),
   /** The highest task number used so far. Numbers are never reused. */
   taskCounter: z.int().nonnegative(),
   version: versionSchema,
@@ -52,6 +56,7 @@ export const projectSchema = projectShape
 export type Project = z.infer<typeof projectSchema>;
 
 export const createProjectSchema = editable
+  .omit({ archived: true })
   .extend({
     id: projectIdSchema.optional(),
     key: keySchema,

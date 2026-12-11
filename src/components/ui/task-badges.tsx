@@ -9,7 +9,7 @@ import { Badge, type BadgeTone } from "./badge";
 
 export { taskPriorities, taskStatuses, type TaskPriority, type TaskStatus };
 
-const statusMeta: Record<TaskStatus, { label: string; tone: BadgeTone }> = {
+export const statusMeta: Record<TaskStatus, { label: string; tone: BadgeTone }> = {
   backlog: { label: "Backlog", tone: "neutral" },
   todo: { label: "To do", tone: "neutral" },
   "in-progress": { label: "In progress", tone: "accent" },
@@ -17,7 +17,10 @@ const statusMeta: Record<TaskStatus, { label: string; tone: BadgeTone }> = {
   done: { label: "Done", tone: "success" },
 };
 
-const priorityMeta: Record<TaskPriority, { label: string; bars: number; className: string }> = {
+export const priorityMeta: Record<
+  TaskPriority,
+  { label: string; bars: number; className: string }
+> = {
   urgent: { label: "Urgent", bars: 4, className: "text-priority-urgent" },
   high: { label: "High", bars: 3, className: "text-priority-high" },
   medium: { label: "Medium", bars: 2, className: "text-priority-medium" },

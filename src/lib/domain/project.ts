@@ -6,7 +6,15 @@ export function buildProject(
   input: z.output<typeof createProjectSchema>,
   { id, now }: { id: ProjectId; now: string },
 ): Project {
-  return { ...input, id, taskCounter: 0, version: 1, createdAt: now, updatedAt: now };
+  return {
+    ...input,
+    id,
+    archived: false,
+    taskCounter: 0,
+    version: 1,
+    createdAt: now,
+    updatedAt: now,
+  };
 }
 
 export function patchProject(project: Project, patch: UpdateProjectInput, now: string): Project {

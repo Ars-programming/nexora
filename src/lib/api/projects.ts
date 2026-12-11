@@ -11,7 +11,7 @@ import {
 } from "@/lib/schemas";
 import { nowTimestamp } from "@/lib/utils/dates";
 import { createId } from "@/lib/utils/id";
-import { getRecord, type Transaction } from "./database";
+import { getRecord, type Deleted, type Transaction } from "./database";
 import { ApiError, invalidField, validate } from "./errors";
 import { logActivity } from "./log";
 import { checkVersion, mutate, query, type Mutation, type RequestOptions } from "./request";
@@ -90,7 +90,7 @@ export function update(
 }
 
 /** Deletes a project with its tasks, comments, and history. */
-export function remove(id: ProjectId, options?: RequestOptions): Promise<Mutation<null>> {
+export function remove(id: ProjectId, options?: RequestOptions): Promise<Mutation<Deleted>> {
   return mutate(
     "projects.remove",
     (tx) => {
@@ -102,7 +102,7 @@ export function remove(id: ProjectId, options?: RequestOptions): Promise<Mutatio
         if (record.projectId === id) tx.remove("activity", record.id);
       }
       tx.remove("projects", id);
-      return null;
+      return tx.removed();
     },
     options,
   );

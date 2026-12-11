@@ -13,6 +13,7 @@ import {
 } from "@/components/ui";
 import { attempt } from "@/lib/attempt";
 import { closeDialog, resetDemoData, useUiStore } from "@/stores";
+import { ProjectDialog } from "@/features/projects/project-dialog";
 import { CommandPalette } from "./command-palette";
 import { navItems } from "./nav";
 
@@ -21,6 +22,7 @@ export function Dialogs() {
   return (
     <>
       <CommandPalette />
+      <ProjectDialog />
       <ResetDialog />
       <ShortcutsDialog />
     </>
