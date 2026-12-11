@@ -1,0 +1,62 @@
+import { api, toApiError } from "@/lib/api";
+import type { Workspace } from "@/lib/api/workspace";
+import { collectionNames, type Records } from "@/lib/schemas";
+import { collectionStores } from "../collections";
+import type { CollectionStore } from "../lib/collection";
+import { queue } from "../lib/mutation";
+import { useWorkspaceStore } from "../workspace";
+
+let loading: Promise<void> | null = null;
+
+/** Loads everything once. Safe to call again: later calls share the first one's result. */
+export function loadWorkspace(): Promise<void> {
+  if (useWorkspaceStore.getState().status === "ready") return Promise.resolve();
+  loading ??= load().finally(() => {
+    loading = null;
+  });
+  return loading;
+}
+
+async function load(): Promise<void> {
+  useWorkspaceStore.setState({ status: "loading", error: null });
+  try {
+    showWorkspace(await api.workspace.load());
+  } catch (error) {
+    useWorkspaceStore.setState({ status: "error", error: toApiError(error) });
+  }
+}
+
+/** Fetches again in the background. If that fails, what is on screen stays. */
+export async function refreshWorkspace(): Promise<void> {
+  if (useWorkspaceStore.getState().status !== "ready") return;
+  try {
+    showWorkspace(await api.workspace.load());
+  } catch {
+    // The next refresh or save will try again.
+  }
+}
+
+/** Replaces everything with the demo data, after any saves in progress. */
+export function resetDemoData(): Promise<void> {
+  return queue.runAlone(async () => {
+    try {
+      showWorkspace(await api.workspace.reset());
+    } catch (error) {
+      throw toApiError(error);
+    }
+  });
+}
+
+function showWorkspace({ database, notice }: Workspace): void {
+  for (const name of collectionNames) {
+    const store = collectionStores[name] as CollectionStore<unknown>;
+    // Changes still in flight stay on screen, on top of the new data.
+    store.setState({ confirmed: database[name] as Records<unknown> });
+  }
+  useWorkspaceStore.setState({
+    status: "ready",
+    error: null,
+    notice,
+    currentUserId: database.currentUserId,
+  });
+}

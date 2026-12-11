@@ -1,11 +1,13 @@
+import {
+  taskPriorities,
+  taskStatuses,
+  type TaskPriority,
+  type TaskStatus,
+} from "@/lib/schemas/enums";
 import { cn } from "@/lib/utils/cn";
 import { Badge, type BadgeTone } from "./badge";
 
-export const taskStatuses = ["backlog", "todo", "in-progress", "in-review", "done"] as const;
-export type TaskStatus = (typeof taskStatuses)[number];
-
-export const taskPriorities = ["urgent", "high", "medium", "low"] as const;
-export type TaskPriority = (typeof taskPriorities)[number];
+export { taskPriorities, taskStatuses, type TaskPriority, type TaskStatus };
 
 const statusMeta: Record<TaskStatus, { label: string; tone: BadgeTone }> = {
   backlog: { label: "Backlog", tone: "neutral" },
