@@ -8,6 +8,8 @@ export type WorkspaceState = {
   error: ApiError | null;
   notice: StorageNotice | null;
   currentUserId: MemberId | null;
+  /** Goes up each time everything is replaced, so forms know to start again. */
+  generation: number;
 };
 
 export const useWorkspaceStore = create<WorkspaceState>(() => ({
@@ -15,4 +17,5 @@ export const useWorkspaceStore = create<WorkspaceState>(() => ({
   error: null,
   notice: null,
   currentUserId: null,
+  generation: 0,
 }));

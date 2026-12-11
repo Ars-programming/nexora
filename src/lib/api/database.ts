@@ -80,6 +80,12 @@ export function resetDatabase(): Database {
   return readDatabase();
 }
 
+/** Replaces everything with data from somewhere else. */
+export function replaceDatabase(data: Database): Database {
+  commit({ ...seedSnapshot(new Date()), data, modified: true });
+  return readDatabase();
+}
+
 /** Forgets what is in memory, as closing the page would. */
 export function closeDatabase(): void {
   current = null;

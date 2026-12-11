@@ -1,7 +1,6 @@
 "use client";
 
 import { useSortable } from "@dnd-kit/sortable";
-import { CSS } from "@dnd-kit/utilities";
 import { GripVertical, ListChecks, MessageSquare } from "lucide-react";
 import type { KeyboardEvent } from "react";
 import { Avatar, IconButton, PriorityIcon, priorityMeta } from "@/components/ui";
@@ -37,7 +36,10 @@ export function BoardCard({ task, status, isHeld, onGrip, onGripKeyDown }: Board
     <article
       ref={setNodeRef}
       aria-label={`${key}: ${task.title}`}
-      style={{ transform: CSS.Translate.toString(transform), transition }}
+      style={{
+        transform: transform ? `translate3d(${transform.x}px, ${transform.y}px, 0)` : undefined,
+        transition,
+      }}
       className={cn(
         "group relative cursor-grab touch-manipulation rounded-md border border-border bg-surface-1 p-3 shadow-sm transition-colors select-none hover:border-border-strong",
         isDragging && "opacity-40",

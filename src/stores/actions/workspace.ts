@@ -41,10 +41,27 @@ export function resetDemoData(): Promise<void> {
   return queue.runAlone(async () => {
     try {
       showWorkspace(await api.workspace.reset());
+      useWorkspaceStore.setState(({ generation }) => ({ generation: generation + 1 }));
     } catch (error) {
       throw toApiError(error);
     }
   });
+}
+
+/** Replaces everything with an exported file, after any saves in progress. */
+export function importWorkspace(text: string): Promise<void> {
+  return queue.runAlone(async () => {
+    try {
+      showWorkspace(await api.workspace.importData(text));
+      useWorkspaceStore.setState(({ generation }) => ({ generation: generation + 1 }));
+    } catch (error) {
+      throw toApiError(error);
+    }
+  });
+}
+
+export async function exportWorkspace(): Promise<string> {
+  return api.workspace.exportData();
 }
 
 /** Undoes a delete. */

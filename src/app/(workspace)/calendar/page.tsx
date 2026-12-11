@@ -7,7 +7,7 @@ export const metadata: Metadata = { title: "Calendar" };
 
 export default function Page() {
   return (
-    <WorkspaceGate fallback={<PageSkeleton variant="rows" />}>
+    <WorkspaceGate fallback={<PageSkeleton title="Calendar" variant="rows" />}>
       <CalendarPage />
     </WorkspaceGate>
   );

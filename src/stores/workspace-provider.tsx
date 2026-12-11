@@ -2,8 +2,8 @@
 
 import { useEffect, type ReactNode } from "react";
 import { toast } from "@/components/ui";
-import { STORAGE_KEY } from "@/lib/api";
-import type { Preferences } from "@/lib/schemas";
+import { configureSimulation, STORAGE_KEY } from "@/lib/api";
+import { defaultPreferences, type NetworkSpeed, type Preferences } from "@/lib/schemas";
 import { loadWorkspace, refreshWorkspace } from "./actions/workspace";
 import { PREFERENCES_KEY, usePreferencesStore } from "./preferences";
 import { useWorkspaceStore } from "./workspace";
@@ -40,9 +40,33 @@ export function WorkspaceProvider({ children }: { children: ReactNode }) {
   return children;
 }
 
-/** The accent and density are attributes, so CSS alone can respond to them. */
-function applyPreferences({ accent, density }: Preferences): void {
-  Object.assign(document.documentElement.dataset, { accent, density });
+/** These are attributes, so CSS alone can respond to them. */
+function applyPreferences(preferences: Preferences): void {
+  const { accent, density, reduceMotion } = preferences;
+  Object.assign(document.documentElement.dataset, {
+    accent,
+    density,
+    motion: reduceMotion ? "reduced" : "system",
+  });
+  applyNetwork(preferences);
+}
+
+const latencies: Record<NetworkSpeed, readonly [number, number]> = {
+  instant: [0, 0],
+  normal: [150, 600],
+  slow: [1500, 3000],
+};
+
+let network: Pick<Preferences, "networkSpeed" | "simulateErrors"> = defaultPreferences;
+
+function applyNetwork({ networkSpeed, simulateErrors }: Preferences): void {
+  if (networkSpeed !== network.networkSpeed) {
+    configureSimulation({ latency: latencies[networkSpeed] });
+  }
+  if (simulateErrors !== network.simulateErrors) {
+    configureSimulation({ failureRate: simulateErrors ? 0.25 : 0 });
+  }
+  network = { networkSpeed, simulateErrors };
 }
 
 function showNotice(notice: ReturnType<typeof useWorkspaceStore.getState>["notice"]): void {

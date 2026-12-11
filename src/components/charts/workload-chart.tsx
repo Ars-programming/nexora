@@ -1,6 +1,6 @@
 "use client";
 
-import { useReducedMotion } from "framer-motion";
+import { useReducedMotionConfig } from "framer-motion";
 import { Bar, BarChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import { axisProps, ChartTooltip } from "./chart-tooltip";
 import { workloadColors } from "./colors";
@@ -11,7 +11,7 @@ type WorkloadChartProps = {
 
 /** Open tasks for each person. */
 export default function WorkloadChart({ data }: WorkloadChartProps) {
-  const isStill = useReducedMotion();
+  const isStill = useReducedMotionConfig();
   const height = data.length * 34 + 24;
   const shared = {
     stackId: "open",

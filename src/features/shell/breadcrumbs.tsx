@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import { cn } from "@/lib/utils/cn";
 import type { MemberId } from "@/lib/schemas";
 import { useMember, useProjectByKey } from "@/stores";
+import { settingsSections } from "@/features/settings/sections";
 import { isCurrent, navItems } from "./nav";
 
 /** Search has no link of its own in the navigation. */
@@ -17,7 +18,8 @@ function useChildName(pathname: string): string | undefined {
   const project = useProjectByKey(id);
   const member = useMember(id as MemberId);
   if (section === "projects") return project?.name;
-  return section === "team" ? member?.name : undefined;
+  if (section === "team") return member?.name;
+  return settingsSections.find(({ href }) => href === pathname && id !== "")?.label;
 }
 
 /** The section, and what is open within it. */

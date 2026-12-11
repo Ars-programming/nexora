@@ -7,7 +7,7 @@ export const metadata: Metadata = { title: "Projects" };
 
 export default function Page() {
   return (
-    <WorkspaceGate fallback={<PageSkeleton />}>
+    <WorkspaceGate fallback={<PageSkeleton title="Projects" />}>
       <ProjectsPage />
     </WorkspaceGate>
   );

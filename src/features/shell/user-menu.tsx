@@ -1,6 +1,16 @@
 "use client";
 
-import { Keyboard, Monitor, Moon, Palette, RotateCcw, Sun } from "lucide-react";
+import {
+  Keyboard,
+  Monitor,
+  Moon,
+  Palette,
+  RotateCcw,
+  Settings,
+  Sun,
+  UserRound,
+} from "lucide-react";
+import Link from "next/link";
 import { useTheme } from "next-themes";
 import {
   Avatar,
@@ -17,6 +27,7 @@ import {
   Skeleton,
 } from "@/components/ui";
 import { accents } from "@/lib/design/accents";
+import { memberPath } from "@/lib/routes";
 import { openDialog, updatePreferences, useCurrentMember, usePreferencesStore } from "@/stores";
 
 export const themes = [
@@ -44,6 +55,18 @@ export function UserMenu() {
           <p className="truncate text-sm text-fg-muted">{member.email}</p>
         </div>
         <DropdownMenuSeparator />
+        <DropdownMenuItem asChild>
+          <Link href={memberPath(member)}>
+            <UserRound aria-hidden="true" />
+            Your profile
+          </Link>
+        </DropdownMenuItem>
+        <DropdownMenuItem asChild>
+          <Link href="/settings">
+            <Settings aria-hidden="true" />
+            Settings
+          </Link>
+        </DropdownMenuItem>
         <DropdownMenuSub>
           <DropdownMenuSubTrigger>
             <Palette aria-hidden="true" />

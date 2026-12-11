@@ -35,4 +35,5 @@ export async function open(page: Page, path: string) {
   await page.goto(path);
   // Behind an open drawer, the page is hidden from assistive technology.
   await expect(page.locator("h1:visible").first()).toBeVisible();
+  await expect(page.getByText("Loading the page")).toHaveCount(0);
 }

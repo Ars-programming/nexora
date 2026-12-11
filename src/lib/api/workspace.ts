@@ -1,10 +1,13 @@
+import { z } from "zod";
+import { nowTimestamp } from "@/lib/utils/dates";
 import {
   collectionNames,
   databaseSchema,
   findBrokenReferences,
+  timestampSchema,
   type Database,
 } from "@/lib/schemas";
-import { getStorageNotice, resetDatabase, type Deleted } from "./database";
+import { getStorageNotice, replaceDatabase, resetDatabase, type Deleted } from "./database";
 import { ApiError } from "./errors";
 import { mutate, query, type Mutation, type RequestOptions } from "./request";
 import { simulateNetwork } from "./simulation";
@@ -22,6 +25,51 @@ export async function load(options?: RequestOptions): Promise<Workspace> {
 export async function reset({ signal }: RequestOptions = {}): Promise<Workspace> {
   await simulateNetwork("workspace.reset", signal);
   return { database: resetDatabase(), notice: getStorageNotice() };
+}
+
+/** What an exported file holds. The version changes if its shape ever does. */
+const exportSchema = z.object({
+  app: z.literal("nexora"),
+  version: z.literal(1),
+  exportedAt: timestampSchema,
+  data: databaseSchema,
+});
+
+export async function exportData(options?: RequestOptions): Promise<string> {
+  const data = await query("workspace.export", databaseSchema, (db) => db, options);
+  const file = { app: "nexora", version: 1, exportedAt: nowTimestamp(), data };
+  return JSON.stringify(file, null, 2);
+}
+
+/** Checks a file before anything is replaced, so a bad one changes nothing. */
+export function readExport(text: string): Database {
+  const refuse = (message: string) => new ApiError("validation", { message });
+  let json: unknown;
+  try {
+    json = JSON.parse(text);
+  } catch {
+    throw refuse("That file isn’t a NEXORA export.");
+  }
+  const result = exportSchema.safeParse(json);
+  if (!result.success) throw refuse("That file isn’t a NEXORA export, or it’s damaged.");
+
+  const { data } = result.data;
+  const isMisfiled = collectionNames.some((name) =>
+    Object.entries(data[name]).some(([id, record]) => record.id !== id),
+  );
+  if (isMisfiled || findBrokenReferences(data).length > 0) {
+    throw refuse("That file is damaged: some of its records don’t match up.");
+  }
+  return data;
+}
+
+export async function importData(
+  text: string,
+  { signal }: RequestOptions = {},
+): Promise<Workspace> {
+  const data = readExport(text);
+  await simulateNetwork("workspace.import", signal);
+  return { database: replaceDatabase(data), notice: getStorageNotice() };
 }
 
 /** Brings back what a delete removed. */

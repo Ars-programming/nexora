@@ -1,11 +1,17 @@
 "use client";
 
-import { animate, motion, useMotionValue, useReducedMotion, useTransform } from "framer-motion";
+import {
+  animate,
+  motion,
+  useMotionValue,
+  useReducedMotionConfig,
+  useTransform,
+} from "framer-motion";
 import { useEffect } from "react";
 
 /** A number that counts up to its value when it first appears, and moves when it changes. */
 export function CountUp({ value }: { value: number }) {
-  const isStill = useReducedMotion();
+  const isStill = useReducedMotionConfig();
   const count = useMotionValue(isStill ? value : 0);
   const rounded = useTransform(count, Math.round);
 

@@ -1,6 +1,6 @@
 "use client";
 
-import { useReducedMotion } from "framer-motion";
+import { useReducedMotionConfig } from "framer-motion";
 import {
   Area,
   AreaChart,
@@ -19,7 +19,7 @@ type WeeklyChartProps = {
 
 /** Tasks created and completed each week. */
 export default function WeeklyChart({ data }: WeeklyChartProps) {
-  const isStill = useReducedMotion();
+  const isStill = useReducedMotionConfig();
   const series = [
     { key: "created", name: "Created" },
     { key: "completed", name: "Completed" },

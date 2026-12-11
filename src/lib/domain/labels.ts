@@ -1,7 +1,9 @@
 import type {
   AccessRole,
   Availability,
+  Density,
   Department,
+  NetworkSpeed,
   NotificationType,
   ProjectColor,
   ProjectHealth,
@@ -50,6 +52,17 @@ export const availabilityLabels: Record<Availability, string> = {
   online: "Online",
   away: "Away",
   offline: "Offline",
+};
+
+export const densityLabels: Record<Density, string> = {
+  comfortable: "Comfortable",
+  compact: "Compact",
+};
+
+export const networkSpeedLabels: Record<NetworkSpeed, string> = {
+  instant: "Instant",
+  normal: "Normal",
+  slow: "Slow",
 };
 
 export const notificationTypeLabels: Record<NotificationType, string> = {

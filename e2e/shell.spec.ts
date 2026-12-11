@@ -111,6 +111,11 @@ const pages = [
   "/team/member-priya",
   "/notifications",
   "/search?q=design",
+  "/settings",
+  "/settings/appearance",
+  "/settings/notifications",
+  "/settings/data",
+  "/settings/shortcuts",
 ];
 
 for (const path of pages) {

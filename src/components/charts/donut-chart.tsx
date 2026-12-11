@@ -1,6 +1,6 @@
 "use client";
 
-import { useReducedMotion } from "framer-motion";
+import { useReducedMotionConfig } from "framer-motion";
 import { Pie, PieChart, ResponsiveContainer, Tooltip } from "recharts";
 import { ChartTooltip } from "./chart-tooltip";
 
@@ -12,7 +12,7 @@ type DonutChartProps = {
 };
 
 export default function DonutChart({ data, total, label }: DonutChartProps) {
-  const isStill = useReducedMotion();
+  const isStill = useReducedMotionConfig();
   const slices = data
     .filter(({ value }) => value > 0)
     .map((slice) => ({ ...slice, fill: slice.color }));

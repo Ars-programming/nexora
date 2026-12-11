@@ -4,6 +4,7 @@ import {
   CircleCheckBig,
   FolderKanban,
   LayoutDashboard,
+  Settings,
   SquareKanban,
   Users,
   type LucideIcon,
@@ -27,6 +28,7 @@ export const navItems: NavItem[] = [
   { href: "/calendar", label: "Calendar", icon: CalendarDays, hotkey: "c" },
   { href: "/team", label: "Team", icon: Users, hotkey: "m" },
   { href: "/notifications", label: "Notifications", icon: Bell, hotkey: "n" },
+  { href: "/settings", label: "Settings", icon: Settings, hotkey: "s" },
 ];
 
 export function isCurrent(href: string, pathname: string): boolean {

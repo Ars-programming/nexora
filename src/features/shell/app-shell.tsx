@@ -4,7 +4,7 @@ import { MotionConfig } from "framer-motion";
 import { useRouter } from "next/navigation";
 import type { ReactNode } from "react";
 import { useHotkeys } from "@/lib/hooks/use-hotkeys";
-import { openDialog } from "@/stores";
+import { openDialog, usePreferencesStore } from "@/stores";
 import { WorkspaceProvider } from "@/stores/workspace-provider";
 import { Dialogs } from "./dialogs";
 import { MobileNav } from "./mobile-nav";
@@ -14,6 +14,7 @@ import { Topbar } from "./topbar";
 
 export function AppShell({ children }: { children: ReactNode }) {
   const router = useRouter();
+  const reduceMotion = usePreferencesStore((state) => state.reduceMotion);
   useHotkeys({
     "mod+k": () => openDialog({ type: "palette" }),
     c: () => openDialog({ type: "task" }),
@@ -25,7 +26,7 @@ export function AppShell({ children }: { children: ReactNode }) {
 
   return (
     <WorkspaceProvider>
-      <MotionConfig reducedMotion="user">
+      <MotionConfig reducedMotion={reduceMotion ? "always" : "user"}>
         <a
           href="#main"
           className="fixed top-3 left-3 z-50 -translate-y-20 rounded-sm bg-accent px-4 py-2 text-base font-medium text-fg-on-accent focus:translate-y-0"

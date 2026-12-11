@@ -66,5 +66,9 @@ export const notificationTypes = [
 ] as const;
 export type NotificationType = (typeof notificationTypes)[number];
 
+/** How long the pretend network takes. */
+export const networkSpeeds = ["instant", "normal", "slow"] as const;
+export type NetworkSpeed = (typeof networkSpeeds)[number];
+
 export const densities = ["comfortable", "compact"] as const;
 export type Density = (typeof densities)[number];
