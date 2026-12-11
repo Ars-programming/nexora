@@ -1,5 +1,5 @@
 /*
- * Makes the overviews of every page in public/portfolio/nexora/figma-boards/overview.
+ * Makes the overviews of every page in docs/portfolio/figma-boards/overview.
  * Usage: the same as build.mjs. Add --layout to reuse the last pictures.
  */
 import { copyFileSync, mkdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
@@ -11,7 +11,7 @@ import { capture } from "./capture.mjs";
 const here = dirname(fileURLToPath(import.meta.url));
 const root = join(here, "../..");
 const work = join(here, ".captures/overview");
-const out = join(root, "public/portfolio/nexora/figma-boards/overview");
+const out = join(root, "docs/portfolio/figma-boards/overview");
 const base = process.env.BASE_URL ?? "http://localhost:3100";
 
 const pages = [

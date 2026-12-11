@@ -118,7 +118,7 @@ Some choices worth a look:
 
 ## Design
 
-[Nine boards](public/portfolio/nexora/figma-boards) present the design, and
+[Nine boards](docs/portfolio/figma-boards) present the design, and
 [the design handoff](docs/figma-handoff) has its screens, tokens, and specs, with a plugin that
 rebuilds it in Figma.
 

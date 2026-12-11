@@ -1,5 +1,5 @@
 /*
- * Makes the portfolio boards in public/portfolio/nexora/figma-boards from the running app.
+ * Makes the portfolio boards in docs/portfolio/figma-boards from the running app.
  * Usage: npm run build && npx next start -p 3100, then in another terminal: npm run boards
  * Add --layout to reuse the last pictures, and a name to make only some boards.
  */
@@ -14,7 +14,7 @@ import { captures } from "./captures.mjs";
 const here = dirname(fileURLToPath(import.meta.url));
 const root = join(here, "../..");
 const work = join(here, ".captures");
-const out = join(root, "public/portfolio/nexora/figma-boards");
+const out = join(root, "docs/portfolio/figma-boards");
 const base = process.env.BASE_URL ?? "http://localhost:3100";
 const args = process.argv.slice(2);
 const only = args.find((arg) => !arg.startsWith("--"));

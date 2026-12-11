@@ -86,5 +86,3 @@ build. Nothing in the pictures is edited.
 
 After changing the app, run `npm run build` and `npx next start -p 3100`, then `npm run boards` in
 another terminal. The boards are described in `scripts/boards`.
-
-Anything in `public` can be opened by address, so these will be on the site if it is ever hosted.
