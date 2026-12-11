@@ -1,26 +1,73 @@
 # NEXORA design boards
 
-Nine pictures that present NEXORA's design, for a portfolio.
+Nine boards that present NEXORA's design as a case study, for a portfolio.
 
 **These are PNG images, not an editable Figma file.** For that, see
 [the design handoff](../../../../docs/figma-handoff/README.md).
 
-| File                                                     | Size        | Shows                                                                          |
-| -------------------------------------------------------- | ----------- | ------------------------------------------------------------------------------ |
-| [01-brand-design-system.png](01-brand-design-system.png) | 2880 x 5866 | Logo, colors, accents, type, spacing, radius, and shadows                      |
-| [02-landing-page.png](02-landing-page.png)               | 2880 x 6246 | Landing page: desktop, tablet, phone, and dark                                 |
-| [03-dashboard.png](03-dashboard.png)                     | 2880 x 5350 | Dashboard: desktop, tablet, phone, and dark                                    |
-| [04-projects.png](04-projects.png)                       | 2880 x 6494 | Projects and project details                                                   |
-| [05-kanban-board.png](05-kanban-board.png)               | 2880 x 5154 | Board with a card being dragged, anatomy of a card, task details, and new task |
-| [06-calendar.png](06-calendar.png)                       | 2880 x 6404 | Calendar: month, week, phone, and dark                                         |
-| [07-team-management.png](07-team-management.png)         | 2880 x 6272 | Team, team member, add teammate, and notifications                             |
-| [08-mobile-responsive.png](08-mobile-responsive.png)     | 2880 x 5112 | Eight phone screens and a tablet                                               |
-| [09-dark-light-themes.png](09-dark-light-themes.png)     | 2880 x 4220 | Both themes and all five accents                                               |
+Every screen and component is captured from the working app, with its built-in demo data, so nothing
+shown is made up for the picture. The numbered specs are measured from the app too.
 
-Every screen is a picture of the working app, with its built-in demo data. The pink labels are
-measured from the app itself.
+## The boards
 
-The boards are drawn at 1440px wide and saved at twice that. To make them again after changing the
-app, run `npm run build` and `npx next start -p 3100`, then `npm run boards` in another terminal.
+### [01: Brand and design system](01-brand-design-system.png)
+
+The logo and the ideas behind it. Colors in both themes, the five accents, the type scale, spacing,
+radius, and shadows, then the same components in light and dark.
+
+### [02: Landing page](02-landing-page.png)
+
+The full page at desktop size, the dark theme, and how it adapts to a tablet and a phone.
+
+### [03: Dashboard](03-dashboard.png)
+
+The full dashboard, with its layout measured. Below it, the charts and figures up close, then the
+dark theme and a phone.
+
+### [04: Projects](04-projects.png)
+
+The list of projects, the project card up close, the inside of a project, and both on a phone.
+
+### [05: Kanban board](05-kanban-board.png)
+
+The board with a card being dragged, the anatomy of a card, a task's details, the form for a new
+task, and the dark theme.
+
+### [06: Calendar](06-calendar.png)
+
+A month and a week on a desktop, and the list that replaces them on a phone.
+
+### [07: Team](07-team-management.png)
+
+The team, the person card up close, a profile, adding a teammate, and notifications.
+
+### [08: Mobile](08-mobile-responsive.png)
+
+Six phone screens at full size, light and dark, then a tablet and what changes at each width.
+
+### [09: Light and dark](09-dark-light-themes.png)
+
+The two themes side by side, by screen and by component, then all five accents.
+
+## Sizes
+
+| File                       | Pixels       | Size   |
+| -------------------------- | ------------ | ------ |
+| 01-brand-design-system.png | 2880 x 8820  | 1.2 MB |
+| 02-landing-page.png        | 2880 x 14362 | 3.7 MB |
+| 03-dashboard.png           | 2880 x 9354  | 2.2 MB |
+| 04-projects.png            | 2880 x 9100  | 2.6 MB |
+| 05-kanban-board.png        | 2880 x 9398  | 2.7 MB |
+| 06-calendar.png            | 2880 x 7668  | 2.2 MB |
+| 07-team-management.png     | 2880 x 11658 | 3.1 MB |
+| 08-mobile-responsive.png   | 2880 x 8220  | 1.7 MB |
+| 09-dark-light-themes.png   | 2880 x 8452  | 1.9 MB |
+
+Each is drawn at 1440px wide and saved at twice that.
+
+## Make them again
+
+After changing the app, run `npm run build` and `npx next start -p 3100`, then `npm run boards` in
+another terminal. The boards are described in `scripts/boards`.
 
 Anything in `public` can be opened by address, so these will be on the site if it is ever hosted.

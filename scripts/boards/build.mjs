@@ -8,7 +8,8 @@ import { dirname, join } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { chromium } from "@playwright/test";
 import { boards } from "./boards.mjs";
-import { capture, captures } from "./captures.mjs";
+import { capture } from "./capture.mjs";
+import { captures } from "./captures.mjs";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const root = join(here, "../..");
@@ -59,7 +60,7 @@ for (const [i, board] of all.entries()) {
   if (only && !board.file.includes(only)) continue;
   const number = (n) => String(n).padStart(2, "0");
   const html = `<!doctype html><meta charset="utf-8"><style>${css}</style>
-<header><div class="top"><span class="logo"><svg viewBox="0 0 32 32" width="28" fill="none"><rect width="32" height="32" rx="9" fill="#5252d8"/><path d="M10 22V10l12 12V10" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>NEXORA</span><code>${number(i + 1)} / ${number(all.length)}</code></div><h1>${board.title}</h1><p>${board.text}</p></header>
+<header><div class="top"><span class="logo"><svg viewBox="0 0 32 32" width="28" fill="none"><rect width="32" height="32" rx="9" fill="#5252d8"/><path d="M10 22V10l12 12V10" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>NEXORA</span><code>${number(i + 1)} / ${number(all.length)}</code></div><div class="intro"><h1>${board.title}</h1><p>${board.text}</p></div></header>
 <main>${board.body.join("")}</main>
 <footer><span>NEXORA, a portfolio project</span><span>Pictures of the working app. The people and companies in it are made up.</span></footer>`;
   const file = join(work, "board.html");
