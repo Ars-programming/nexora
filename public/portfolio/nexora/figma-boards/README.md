@@ -72,13 +72,13 @@ build. Nothing in the pictures is edited.
 
 | File                               | Shows                                         | Size         |
 | ---------------------------------- | --------------------------------------------- | ------------ |
-| `nexora-desktop-overview.png`      | Every page at 1440px, in one row              | 6064 × 1306  |
-| `nexora-desktop-overview-dark.png` | The same, in the dark theme                   | 6064 × 1306  |
-| `nexora-desktop-overview-hd.png`   | Every page at 1440px, larger, in five columns | 4620 × 4393  |
-| `nexora-tablet-overview.png`       | Every page at 768px, in one row               | 6064 × 2186  |
-| `nexora-mobile-overview.png`       | Every page at 375px, in one row               | 5200 × 5674  |
-| `nexora-mobile-overview-dark.png`  | The same, in the dark theme                   | 5200 × 5674  |
-| `nexora-mobile-overview-hd.png`    | Every page at 375px, larger, in five columns  | 3080 × 12212 |
+| `nexora-desktop-overview.png`      | Every page at 1440px, in one row              | 6000 × 1202  |
+| `nexora-desktop-overview-dark.png` | The same, in the dark theme                   | 6000 × 1202  |
+| `nexora-desktop-overview-hd.png`   | Every page at 1440px, larger, in five columns | 6160 × 5559  |
+| `nexora-tablet-overview.png`       | Every page at 768px, in one row               | 6000 × 2082  |
+| `nexora-mobile-overview.png`       | Every page at 375px, in one row               | 5136 × 5570  |
+| `nexora-mobile-overview-dark.png`  | The same, in the dark theme                   | 5136 × 5570  |
+| `nexora-mobile-overview-hd.png`    | Every page at 375px, larger, in five columns  | 3080 × 12605 |
 
 `overview/desktop` and `overview/mobile` hold each page on its own, at twice the size of the screen.
 

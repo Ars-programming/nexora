@@ -66,42 +66,42 @@ const css = `
 @font-face { font-family: Geist; src: url(${font("geist-sans/Geist-Variable.woff2")}); font-weight: 100 900 }
 @font-face { font-family: "Geist Mono"; src: url(${font("geist-mono/GeistMono-Variable.woff2")}); font-weight: 100 900 }
 * { box-sizing: border-box; margin: 0 }
-body { background: #f5f4f0; color: #171a26; font: 400 14px/1.5 Geist; -webkit-font-smoothing: antialiased }
+body { background: #f5f2ea; color: #171a26; font: 400 14px/1.5 Geist; -webkit-font-smoothing: antialiased }
 img { display: block; width: 100% }
 .brand { font-weight: 600; letter-spacing: .32em }
 .meta { color: #636571; letter-spacing: .14em }
 
-.strip { width: max-content; padding: 72px 64px }
+.strip { width: max-content; padding: 48px 48px 56px }
 .strip header { display: flex; align-items: baseline; padding-bottom: 28px; border-bottom: 1px solid #d6d4cd }
-.strip .brand { font-size: 18px }
-.strip h1 { margin-left: 28px; font-size: 48px; line-height: 1; font-weight: 600; letter-spacing: -.04em }
+.strip .brand { font-size: 44px; font-weight: 500; line-height: 1 }
+.strip h1 { margin-left: 28px; font-size: 44px; line-height: 1; font-weight: 500; letter-spacing: -.035em }
 .strip .meta { margin-left: auto; padding-left: 48px; font-size: 13px }
-.strip main { display: flex; align-items: flex-start; gap: 24px; margin-top: 40px }
-.card { flex: none; padding: 8px; border: 1px solid #dfddd6; border-radius: 10px; background: #fff; box-shadow: 0 12px 32px -16px #1b1d4a2e }
-.card img { border-radius: 5px; box-shadow: 0 0 0 1px #171a2612 }
+.strip main { display: flex; align-items: flex-start; gap: 24px; margin-top: 32px }
+.card { flex: none; padding: 8px; border: 1px solid #dfddd6; background: #fff }
+.card img { box-shadow: 0 0 0 1px #171a260f }
 .card p { display: flex; justify-content: space-between; padding: 10px 4px 2px; font-size: 13px; white-space: nowrap }
 .card b { font-weight: 600 }
 .card span { color: #636571 }
 
-.sheet { width: 1540px; padding: 80px 64px 64px }
-.sheet header { display: grid; grid-template-columns: 1fr auto; align-items: end; padding-bottom: 36px }
+.sheet { width: 1540px; padding: 40px 38px 36px }
+.sheet header { display: grid; grid-template-columns: 1fr auto; align-items: end; padding-bottom: 24px }
 .sheet .brand { font-size: 14px }
-.sheet h1 { margin: 20px 0 18px -3px; font-size: 76px; line-height: 1; font-weight: 600; letter-spacing: -.045em }
-.sheet header p { max-width: 620px; font-size: 16px; line-height: 1.55; color: #4f525f }
-dl { display: flex; gap: 56px }
+.sheet h1 { margin: 20px 0 14px -2px; font-size: 54px; line-height: 1; font-weight: 500; letter-spacing: -.04em }
+.sheet header p { max-width: 440px; font-size: 13px; line-height: 1.6; color: #4f525f }
+dl { display: flex; gap: 36px }
 dt { font-size: 11px; letter-spacing: .14em; color: #636571 }
-dd { margin-top: 4px; font-size: 22px; font-weight: 500; letter-spacing: -.02em; white-space: nowrap }
-nav { display: flex; justify-content: space-between; padding: 18px 0; border: solid #d6d4cd; border-width: 1px 0; font-size: 13px; font-weight: 500 }
-nav i { margin-right: 7px; font-style: normal; color: #5252d8 }
-.grid { display: grid; gap: 28px; align-items: start; margin-top: 40px }
-.grid > div { display: grid; grid-template-columns: minmax(0, 1fr); gap: 44px }
+dd { margin-top: 4px; font-size: 18px; font-weight: 500; letter-spacing: -.02em; white-space: nowrap }
+nav { display: flex; gap: 24px; padding: 18px 0; border-top: 1px solid #d6d4cd; font-size: 12px }
+nav i { margin-right: 6px; font-weight: 600; font-style: normal; color: #5252d8 }
+.grid { display: grid; gap: 22px; align-items: start; margin-top: 14px }
+.grid > div { display: grid; grid-template-columns: minmax(0, 1fr); gap: 34px }
 .item p { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; white-space: nowrap }
-.item .head { margin-bottom: 10px; font-size: 15px; font-weight: 600 }
+.item .head { margin-bottom: 12px; padding-bottom: 8px; border-bottom: 1px solid #171a26; font-size: 19px; font-weight: 500; letter-spacing: -.02em }
 .item .head i { margin-right: 8px; font-style: normal; color: #5252d8 }
-.item .head code { font: 400 11px "Geist Mono"; color: #636571 }
-.item img { border-radius: 8px; box-shadow: 0 0 0 1px #171a261f, 0 16px 40px -20px #1b1d4a40 }
+.item .head code { font: 400 10px "Geist Mono"; letter-spacing: 0; color: #636571 }
+.item img { box-shadow: 0 0 0 1px #171a261a, 0 10px 28px -16px #1b1d4a38 }
 .item .foot { margin-top: 10px; font-size: 10.5px; color: #636571 }
-.sheet footer { display: flex; justify-content: space-between; margin-top: 64px; padding-top: 22px; border-top: 1px solid #d6d4cd; font-size: 13px; color: #636571 }
+.sheet footer { display: flex; justify-content: space-between; margin-top: 48px; padding-top: 18px; border-top: 1px solid #d6d4cd; font-size: 13px; color: #636571 }
 `;
 
 const image = (name) => `<img src="${name}.png" alt="">`;
@@ -123,7 +123,7 @@ function sheet(size) {
     const stack = stacks.reduce((a, b) => (b.height < a.height ? b : a));
     // The picture, and the same text around every one.
     stack.height += h / w + 0.4;
-    const route = path === "/404" ? "any other" : path.split("?")[0];
+    const route = path === "/404" ? "404" : path.split("?")[0];
     stack.items.push(
       `<div class="item"><p class="head"><span><i>${number}</i>${title}</span><code>${route}</code></p>${image(`${size}-light/${file}`)}<p class="foot"><span>${size}/${file}.png</span><span>${w} × ${h} @2x</span></p></div>`,
     );
@@ -138,7 +138,7 @@ const boards = [
   ["nexora-tablet-overview", strip("tablet", "light"), 2],
   ["nexora-mobile-overview", strip("mobile", "light"), 2],
   ["nexora-mobile-overview-dark", strip("mobile", "dark"), 2],
-  ["nexora-desktop-overview-hd", sheet("desktop"), 3],
+  ["nexora-desktop-overview-hd", sheet("desktop"), 4],
   ["nexora-mobile-overview-hd", sheet("mobile"), 2],
 ];
 mkdirSync(out, { recursive: true });
