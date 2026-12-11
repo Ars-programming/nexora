@@ -136,3 +136,15 @@ rebuilds it in Figma.
 - It is a demo of a frontend. There is one signed-in person, and no real collaboration.
 - Data stays in one browser. Clearing site data clears it. Use **Settings > Data** to keep a copy.
 - The interface is in English.
+
+## Author
+
+Made by **[Your Name]**.
+
+- GitHub: [GitHub profile URL]
+- Portfolio: [Portfolio URL]
+- LinkedIn: [LinkedIn URL]
+
+## License
+
+[MIT](LICENSE)
