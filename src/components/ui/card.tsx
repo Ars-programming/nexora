@@ -23,7 +23,11 @@ export function Card({
 
 export function CardHeader({ className, ...props }: ComponentProps<"div">) {
   return (
-    <div data-slot="card-header" className={cn("grid gap-1 p-5 pb-0", className)} {...props} />
+    <div
+      data-slot="card-header"
+      className={cn("grid gap-1 p-(--card-padding) pb-0", className)}
+      {...props}
+    />
   );
 }
 
@@ -44,14 +48,19 @@ export function CardDescription({ className, ...props }: ComponentProps<"p">) {
 }
 
 export function CardContent({ className, ...props }: ComponentProps<"div">) {
-  return <div data-slot="card-content" className={cn("p-5", className)} {...props} />;
+  return (
+    <div data-slot="card-content" className={cn("p-(--card-padding)", className)} {...props} />
+  );
 }
 
 export function CardFooter({ className, ...props }: ComponentProps<"div">) {
   return (
     <div
       data-slot="card-footer"
-      className={cn("flex items-center gap-3 border-t border-border px-5 py-3", className)}
+      className={cn(
+        "flex items-center gap-3 border-t border-border px-(--card-padding) py-3",
+        className,
+      )}
       {...props}
     />
   );

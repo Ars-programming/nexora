@@ -1,6 +1,8 @@
+import { ArrowRight } from "lucide-react";
+import Link from "next/link";
 import { LogoMark } from "@/components/layout/logo-mark";
 import { ThemeToggle } from "@/components/layout/theme-toggle";
-import { Badge } from "@/components/ui";
+import { Button } from "@/components/ui";
 
 const stack = ["Next.js 16", "React 19", "TypeScript", "Tailwind CSS 4"];
 
@@ -16,17 +18,20 @@ export default function HomePage() {
       </header>
 
       <main className="mx-auto flex w-full max-w-4xl flex-1 flex-col items-center justify-center gutter py-16 text-center">
-        <Badge tone="accent" dot>
-          Phase 2 · Design system ready
-        </Badge>
-
-        <h1 className="mt-7 text-[clamp(2.5rem,7vw,4.5rem)] leading-[1.05] font-semibold tracking-[-0.04em] text-balance">
+        <h1 className="text-[clamp(2.5rem,7vw,4.5rem)] leading-[1.05] font-semibold tracking-[-0.04em] text-balance">
           Project management, <span className="text-accent-fg">refined</span>.
         </h1>
 
         <p className="mt-6 max-w-xl text-lg text-pretty text-fg-muted">
           Projects, tasks, and team progress in one clear view.
         </p>
+
+        <Button asChild size="lg" className="mt-9">
+          <Link href="/dashboard">
+            Open the workspace
+            <ArrowRight aria-hidden="true" />
+          </Link>
+        </Button>
 
         <ul
           aria-label="Built with"

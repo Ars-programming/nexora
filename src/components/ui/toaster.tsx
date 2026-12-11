@@ -19,6 +19,8 @@ export function Toaster() {
     <SonnerToaster
       theme={(theme ?? "system") as ToasterProps["theme"]}
       position="bottom-right"
+      // Clears the navigation bar at the bottom of small screens.
+      mobileOffset={{ bottom: 88 }}
       style={tokens}
       toastOptions={{
         style: {

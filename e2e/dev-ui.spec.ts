@@ -1,21 +1,5 @@
-import AxeBuilder from "@axe-core/playwright";
-import { expect, test, type Page } from "@playwright/test";
-
-async function expectAccessible(page: Page, disabledRules: string[] = []) {
-  const { violations } = await new AxeBuilder({ page }).disableRules(disabledRules).analyze();
-  const blocking = violations
-    .filter(({ impact }) => impact === "serious" || impact === "critical")
-    .map(({ id, nodes }) => ({ id, nodes: nodes.map(({ target }) => target.join(" ")) }));
-  expect(blocking).toEqual([]);
-}
-
-async function expectNoOverflow(page: Page) {
-  const { scroll, client } = await page.evaluate(() => ({
-    scroll: document.documentElement.scrollWidth,
-    client: document.documentElement.clientWidth,
-  }));
-  expect(scroll).toBeLessThanOrEqual(client);
-}
+import { expect, test } from "@playwright/test";
+import { expectAccessible, expectNoOverflow } from "./helpers";
 
 /**
  * An open menu hides the page behind it from screen readers and traps focus. Axe recognizes

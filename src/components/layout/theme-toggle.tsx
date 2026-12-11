@@ -2,21 +2,10 @@
 
 import { Moon, Sun } from "lucide-react";
 import { useTheme } from "next-themes";
-import { useSyncExternalStore } from "react";
 import { IconButton } from "@/components/ui";
+import { useMounted } from "@/lib/hooks/use-mounted";
 
-const subscribe = () => () => {};
-
-/** False on the server and during hydration, true afterwards. */
-function useMounted() {
-  return useSyncExternalStore(
-    subscribe,
-    () => true,
-    () => false,
-  );
-}
-
-export function ThemeToggle() {
+export function ThemeToggle({ variant = "secondary" }: { variant?: "secondary" | "ghost" }) {
   const mounted = useMounted();
   const { resolvedTheme, setTheme } = useTheme();
 
@@ -31,7 +20,7 @@ export function ThemeToggle() {
 
   return (
     <IconButton
-      variant="secondary"
+      variant={variant}
       aria-label={label}
       onClick={() => setTheme(isDark ? "light" : "dark")}
     >

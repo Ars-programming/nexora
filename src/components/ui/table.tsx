@@ -105,7 +105,7 @@ export function TableCell({ className, ...props }: ComponentProps<"td">) {
     <td
       data-slot="table-cell"
       className={cn(
-        "h-12 border-b border-border px-4 whitespace-nowrap transition-colors",
+        "h-(--row-height) border-b border-border px-4 whitespace-nowrap transition-colors",
         className,
       )}
       {...props}

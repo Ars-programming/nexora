@@ -11,4 +11,5 @@ export * from "./preferences";
 export * from "./selectors/feed";
 export * from "./selectors/tasks";
 export * from "./selectors/team";
+export * from "./ui";
 export * from "./workspace";

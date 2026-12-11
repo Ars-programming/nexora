@@ -1,0 +1,112 @@
+"use client";
+
+import { PanelLeftClose, PanelLeftOpen } from "lucide-react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import type { ComponentProps, ReactNode } from "react";
+import { LogoMark } from "@/components/layout/logo-mark";
+import { Tooltip } from "@/components/ui";
+import { cn } from "@/lib/utils/cn";
+import { updatePreferences, usePreferencesStore } from "@/stores";
+import { isCurrent, navItems } from "./nav";
+
+/** Hidden by sight alone in the narrow sidebar, so screen readers still hear it. */
+const labelStyles =
+  "sr-only xl:not-sr-only xl:group-data-[collapsed=true]/sidebar:sr-only xl:truncate";
+
+const rowStyles =
+  "flex h-9 w-full cursor-pointer items-center gap-3 rounded-sm px-2.5 text-base font-medium text-fg-muted transition-colors hover:bg-surface-2 hover:text-fg max-xl:justify-center xl:group-data-[collapsed=true]/sidebar:justify-center [&_svg]:size-4.5 [&_svg]:shrink-0";
+
+/** A rail of icons on tablets, and on wider screens when collapsed. */
+export function Sidebar() {
+  const pathname = usePathname();
+  const isCollapsed = usePreferencesStore((state) => state.sidebarCollapsed);
+
+  return (
+    <aside
+      data-collapsed={isCollapsed}
+      className="group/sidebar sticky top-0 z-30 hidden h-dvh w-16 shrink-0 flex-col border-r border-border bg-surface-1 md:flex xl:w-60 xl:data-[collapsed=true]:w-16"
+    >
+      <Link
+        href="/"
+        aria-label="NEXORA home"
+        className="flex h-14 shrink-0 items-center gap-3 px-4 max-xl:justify-center xl:group-data-[collapsed=true]/sidebar:justify-center"
+      >
+        <LogoMark className="size-7 shrink-0" />
+        <span className={cn(labelStyles, "text-sm font-semibold tracking-[0.2em]")}>NEXORA</span>
+      </Link>
+
+      <nav aria-label="Main" className="min-h-0 flex-1 overflow-y-auto px-3 py-2">
+        <ul className="grid gap-0.5">
+          {navItems.map(({ href, label, icon: Icon }) => (
+            <li key={href}>
+              <SidebarLink href={href} label={label} isCurrent={isCurrent(href, pathname)}>
+                <Icon aria-hidden="true" />
+              </SidebarLink>
+            </li>
+          ))}
+        </ul>
+      </nav>
+
+      <div className="hidden border-t border-border p-3 xl:block">
+        <RailTooltip label="Expand sidebar">
+          <button
+            type="button"
+            aria-expanded={!isCollapsed}
+            className={rowStyles}
+            onClick={() => updatePreferences({ sidebarCollapsed: !isCollapsed })}
+          >
+            {isCollapsed ? (
+              <PanelLeftOpen aria-hidden="true" />
+            ) : (
+              <PanelLeftClose aria-hidden="true" />
+            )}
+            <span className={labelStyles}>
+              {isCollapsed ? "Expand sidebar" : "Collapse sidebar"}
+            </span>
+          </button>
+        </RailTooltip>
+      </div>
+    </aside>
+  );
+}
+
+function SidebarLink({
+  label,
+  isCurrent,
+  badge,
+  children,
+  ...props
+}: Omit<ComponentProps<typeof Link>, "children"> & {
+  label: string;
+  isCurrent: boolean;
+  badge?: ReactNode;
+  children: ReactNode;
+}) {
+  return (
+    <RailTooltip label={label}>
+      <Link
+        aria-current={isCurrent ? "page" : undefined}
+        className={cn(
+          rowStyles,
+          "relative aria-[current=page]:bg-accent-soft aria-[current=page]:text-accent-fg",
+        )}
+        {...props}
+      >
+        {children}
+        <span className={labelStyles}>{label}</span>
+        {badge}
+      </Link>
+    </RailTooltip>
+  );
+}
+
+/** Names an icon, but only where its label is hidden. */
+function RailTooltip({ label, children }: { label: string; children: ReactNode }) {
+  const isCollapsed = usePreferencesStore((state) => state.sidebarCollapsed);
+  return (
+    <Tooltip content={label} side="right" className={isCollapsed ? undefined : "xl:hidden"}>
+      {children}
+    </Tooltip>
+  );
+}

@@ -3,6 +3,7 @@
 import { useEffect, type ReactNode } from "react";
 import { toast } from "@/components/ui";
 import { STORAGE_KEY } from "@/lib/api";
+import type { Preferences } from "@/lib/schemas";
 import { loadWorkspace, refreshWorkspace } from "./actions/workspace";
 import { PREFERENCES_KEY, usePreferencesStore } from "./preferences";
 import { useWorkspaceStore } from "./workspace";
@@ -14,6 +15,8 @@ import { useWorkspaceStore } from "./workspace";
 export function WorkspaceProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     void usePreferencesStore.persist.rehydrate();
+    applyPreferences(usePreferencesStore.getState());
+    const stopApplying = usePreferencesStore.subscribe(applyPreferences);
     void loadWorkspace();
 
     const onStorage = ({ key }: StorageEvent) => {
@@ -30,10 +33,16 @@ export function WorkspaceProvider({ children }: { children: ReactNode }) {
     return () => {
       window.removeEventListener("storage", onStorage);
       stopWatching();
+      stopApplying();
     };
   }, []);
 
   return children;
+}
+
+/** The accent and density are attributes, so CSS alone can respond to them. */
+function applyPreferences({ accent, density }: Preferences): void {
+  Object.assign(document.documentElement.dataset, { accent, density });
 }
 
 function showNotice(notice: ReturnType<typeof useWorkspaceStore.getState>["notice"]): void {

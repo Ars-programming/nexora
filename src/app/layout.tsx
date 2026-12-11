@@ -6,10 +6,13 @@ import { Providers } from "./providers";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "NEXORA — Project management, refined",
+  title: { default: "NEXORA — Project management, refined", template: "%s — NEXORA" },
   description:
     "NEXORA is a project management workspace that brings projects, tasks, and team progress into one clear view.",
 };
+
+// Runs before the first paint, so a saved accent never flashes the default one.
+const applySavedLook = `try{var p=JSON.parse(localStorage.getItem("nexora:preferences")).state;if(typeof p.accent=="string")document.documentElement.dataset.accent=p.accent;if(typeof p.density=="string")document.documentElement.dataset.density=p.density}catch(e){}`;
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
@@ -20,6 +23,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       suppressHydrationWarning
     >
       <body className="font-sans antialiased">
+        <script dangerouslySetInnerHTML={{ __html: applySavedLook }} />
         <Providers>{children}</Providers>
       </body>
     </html>
