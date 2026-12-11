@@ -149,8 +149,13 @@ export function Dashboard() {
         </ChartCard>
 
         <Card>
-          <CardHeader>
+          <CardHeader className="flex items-center justify-between">
             <CardTitle>Your next tasks</CardTitle>
+            <Button asChild variant="link" size="sm">
+              <Link href={`/tasks?assignee=${member?.id ?? ""}`}>
+                View all<span className="sr-only"> your tasks</span>
+              </Link>
+            </Button>
           </CardHeader>
           <CardContent>
             <MyTasks tasks={mine} />
@@ -161,7 +166,9 @@ export function Dashboard() {
           <CardHeader className="flex items-center justify-between">
             <CardTitle>Projects under way</CardTitle>
             <Button asChild variant="link" size="sm">
-              <Link href="/projects">View all</Link>
+              <Link href="/projects">
+                View all<span className="sr-only"> projects</span>
+              </Link>
             </Button>
           </CardHeader>
           <CardContent>

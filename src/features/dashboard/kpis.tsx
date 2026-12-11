@@ -1,4 +1,5 @@
 import { CircleCheckBig, Clock, FolderKanban, ListTodo, type LucideIcon } from "lucide-react";
+import Link from "next/link";
 import type { ReactNode } from "react";
 import { Sparkline } from "@/components/charts";
 import { Card, CountUp } from "@/components/ui";
@@ -21,18 +22,21 @@ export function Kpis({ projects, tasks, weeks, today }: KpisProps) {
     <ul className="grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-4">
       <Kpi
         label="Active projects"
+        href="/projects?status=active"
         value={active.length}
         icon={FolderKanban}
         note={needHelp > 0 ? `${needHelp} not on track` : "All on track"}
       />
       <Kpi
         label="Open tasks"
+        href="/tasks"
         value={open.length}
         icon={ListTodo}
         note={`${dueSoon} due in the next 7 days`}
       />
       <Kpi
         label="Completed this week"
+        href="/tasks?status=done"
         value={thisWeek}
         icon={CircleCheckBig}
         note={
@@ -44,6 +48,7 @@ export function Kpis({ projects, tasks, weeks, today }: KpisProps) {
       />
       <Kpi
         label="Overdue"
+        href="/tasks?due=overdue"
         value={overdue}
         icon={Clock}
         note={overdue > 0 ? "Past their due date" : "Nothing is late"}
@@ -54,12 +59,14 @@ export function Kpis({ projects, tasks, weeks, today }: KpisProps) {
 
 function Kpi({
   label,
+  href,
   value,
   icon: Icon,
   note,
   chart,
 }: {
   label: string;
+  href: string;
   value: number;
   icon: LucideIcon;
   note: string;
@@ -67,9 +74,15 @@ function Kpi({
 }) {
   return (
     <li>
-      <Card className="h-full p-(--card-padding)">
+      <Card interactive className="h-full p-(--card-padding)">
         <p className="flex items-center justify-between text-fg-muted">
-          {label}
+          <Link
+            href={href}
+            data-slot="card-link"
+            className="outline-none after:absolute after:inset-0 after:rounded-md"
+          >
+            {label}
+          </Link>
           <Icon aria-hidden="true" className="size-4 text-fg-subtle" />
         </p>
         <div className="mt-2 flex items-end justify-between gap-3">

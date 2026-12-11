@@ -2,6 +2,8 @@
 
 import { Command } from "cmdk";
 import {
+  CircleCheckBig,
+  CirclePlus,
   FolderKanban,
   FolderPlus,
   Keyboard,
@@ -12,10 +14,21 @@ import {
 } from "lucide-react";
 import { useTheme } from "next-themes";
 import { useRouter } from "next/navigation";
+import { useState } from "react";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui";
 import { accents } from "@/lib/design/accents";
+import { getTaskKey } from "@/lib/domain/task";
+import { setQuery } from "@/lib/hooks/use-query";
 import { projectPath } from "@/lib/routes";
-import { closeDialog, openDialog, updatePreferences, useProjects, useUiStore } from "@/stores";
+import {
+  closeDialog,
+  openDialog,
+  updatePreferences,
+  useActiveTasks,
+  useProjectRecords,
+  useProjects,
+  useUiStore,
+} from "@/stores";
 import { navItems } from "./nav";
 import { themes } from "./user-menu";
 
@@ -49,12 +62,17 @@ function PaletteContent() {
   const router = useRouter();
   const { setTheme } = useTheme();
   const projects = useProjects();
+  const projectRecords = useProjectRecords();
+  const tasks = useActiveTasks();
+  const [search, setSearch] = useState("");
 
   return (
     <Command label="Command palette" loop filter={matchWords} className="flex min-h-0 flex-col">
       <div className="flex items-center gap-3 border-b border-border px-4 pr-14">
         <Search aria-hidden="true" className="size-4 shrink-0 text-fg-subtle" />
         <Command.Input
+          value={search}
+          onValueChange={setSearch}
           placeholder="Search or jump to…"
           className="h-14 w-full bg-transparent text-md outline-none placeholder:text-fg-subtle"
         />
@@ -80,6 +98,14 @@ function PaletteContent() {
 
         <Command.Group heading="Create" className={groupStyles}>
           <PaletteItem
+            icon={CirclePlus}
+            value="New task"
+            hint="C"
+            onSelect={() => openDialog({ type: "task" })}
+          >
+            New task
+          </PaletteItem>
+          <PaletteItem
             icon={FolderPlus}
             value="New project"
             onSelect={() => openDialog({ type: "project" })}
@@ -101,6 +127,27 @@ function PaletteContent() {
             </PaletteItem>
           ))}
         </Command.Group>
+
+        {search.trim().length >= 2 ? (
+          <Command.Group heading="Tasks" className={groupStyles}>
+            {tasks.map((task) => {
+              const project = projectRecords[task.projectId];
+              if (!project) return null;
+              const key = getTaskKey(task, project);
+              return (
+                <PaletteItem
+                  key={task.id}
+                  icon={CircleCheckBig}
+                  value={`${task.title} ${key}`}
+                  hint={key}
+                  onSelect={() => setQuery({ task: key }, "push")}
+                >
+                  {task.title}
+                </PaletteItem>
+              );
+            })}
+          </Command.Group>
+        ) : null}
 
         <Command.Group heading="Preferences" className={groupStyles}>
           {themes.map(({ value, label, icon }) => (

@@ -33,5 +33,6 @@ export async function expectNoOverflow(page: Page) {
 /** Opens a page and waits for its data. */
 export async function open(page: Page, path: string) {
   await page.goto(path);
-  await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+  // Behind an open drawer, the page is hidden from assistive technology.
+  await expect(page.locator("h1:visible").first()).toBeVisible();
 }

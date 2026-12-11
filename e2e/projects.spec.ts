@@ -9,7 +9,7 @@ test("the dashboard shows figures, charts, and activity", async ({ page }) => {
   }
   await expect(page.locator(".recharts-surface").first()).toBeVisible();
   await expect(page.getByRole("heading", { name: "Recent activity" })).toBeVisible();
-  await page.getByRole("link", { name: "View all" }).click();
+  await page.getByRole("link", { name: "View all projects" }).click();
   await expect(page).toHaveURL(/\/projects$/);
   expect(errors).toEqual([]);
 });

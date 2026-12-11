@@ -68,6 +68,40 @@ export function useTask(id: TaskId) {
   return useTasksStore(selectRecord(id));
 }
 
+/** Finds a task by its key, such as "CHK-17". */
+export function useTaskByKey(key: string) {
+  const tasks = useTasksStore(selectRecords);
+  const [projectKey = "", number] = key.split("-");
+  const project = useProjectByKey(projectKey);
+  return Object.values(tasks).find(
+    (task) => task.projectId === project?.id && task.number === Number(number),
+  );
+}
+
+/** What has happened to a task, newest first. */
+export function useTaskActivity(id: TaskId) {
+  const activity = useActivityStore(selectRecords);
+  return useMemo(
+    () =>
+      Object.values(activity)
+        .filter((record) => "taskId" in record && record.taskId === id)
+        .sort((a, b) => b.createdAt.localeCompare(a.createdAt)),
+    [activity, id],
+  );
+}
+
+/** How many comments each task has. */
+export function useCommentCounts(): ReadonlyMap<TaskId, number> {
+  const comments = useCommentsStore(selectRecords);
+  return useMemo(() => {
+    const counts = new Map<TaskId, number>();
+    for (const { taskId } of Object.values(comments)) {
+      counts.set(taskId, (counts.get(taskId) ?? 0) + 1);
+    }
+    return counts;
+  }, [comments]);
+}
+
 export function useProjectTasks(id: ProjectId) {
   const tasks = useTasksStore(selectRecords);
   return useMemo(() => tasksInProject(tasks, id), [tasks, id]);

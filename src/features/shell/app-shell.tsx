@@ -16,6 +16,7 @@ export function AppShell({ children }: { children: ReactNode }) {
   const router = useRouter();
   useHotkeys({
     "mod+k": () => openDialog({ type: "palette" }),
+    c: () => openDialog({ type: "task" }),
     "?": () => openDialog({ type: "shortcuts" }),
     ...Object.fromEntries(
       navItems.map(({ href, hotkey }) => [`g ${hotkey}`, () => router.push(href)]),

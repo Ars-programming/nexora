@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { Suspense, useState } from "react";
 import {
   ConfirmDialog,
   Dialog,
@@ -14,6 +14,8 @@ import {
 import { attempt } from "@/lib/attempt";
 import { closeDialog, resetDemoData, useUiStore } from "@/stores";
 import { ProjectDialog } from "@/features/projects/project-dialog";
+import { TaskDialog } from "@/features/tasks/task-dialog";
+import { TaskDrawer } from "@/features/tasks/task-drawer";
 import { CommandPalette } from "./command-palette";
 import { navItems } from "./nav";
 
@@ -23,6 +25,10 @@ export function Dialogs() {
     <>
       <CommandPalette />
       <ProjectDialog />
+      <TaskDialog />
+      <Suspense>
+        <TaskDrawer />
+      </Suspense>
       <ResetDialog />
       <ShortcutsDialog />
     </>
@@ -57,6 +63,7 @@ export const shortcutGroups: { title: string; shortcuts: [string, string][] }[] 
     title: "General",
     shortcuts: [
       ["Search and commands", "Ctrl K"],
+      ["New task", "C"],
       ["Keyboard shortcuts", "?"],
     ],
   },

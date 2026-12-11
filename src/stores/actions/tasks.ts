@@ -97,6 +97,15 @@ export async function deleteTask(id: TaskId): Promise<Deleted> {
   });
 }
 
+export async function deleteTasks(ids: readonly TaskId[]): Promise<Deleted> {
+  const removing = new Set(ids);
+  return runMutation({
+    key: "bulk",
+    optimistic: [{ collection: "tasks", apply: dropRecords((item) => removing.has(item.id)) }],
+    request: () => api.tasks.removeMany(ids),
+  });
+}
+
 /** Read when the request is sent, since an earlier edit in the queue may have raised it. */
 function versionOf(id: TaskId): { version?: number } {
   const version = confirmedVersion("tasks", id);

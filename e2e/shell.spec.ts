@@ -96,7 +96,16 @@ test("has a menu on small screens", async ({ page, isMobile }) => {
   await expect(menu).toBeHidden();
 });
 
-const pages = ["/dashboard", "/projects", "/projects/chk"];
+const pages = [
+  "/dashboard",
+  "/projects",
+  "/projects/chk",
+  "/projects/chk?view=list",
+  "/board",
+  "/board?project=all",
+  "/tasks",
+  "/tasks?task=CHK-14",
+];
 
 for (const path of pages) {
   for (const colorScheme of ["light", "dark"] as const) {

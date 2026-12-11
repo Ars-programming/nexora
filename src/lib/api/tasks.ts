@@ -139,6 +139,25 @@ export function remove(id: TaskId, options?: RequestOptions): Promise<Mutation<D
   );
 }
 
+/** Removes several at once, so that they can all be brought back at once. */
+export function removeMany(
+  ids: readonly TaskId[],
+  options?: RequestOptions,
+): Promise<Mutation<Deleted>> {
+  return mutate(
+    "tasks.removeMany",
+    (tx) => {
+      for (const id of ids) {
+        const { projectId, title } = tx.get("tasks", id);
+        removeTask(tx, id);
+        logActivity(tx, { type: "task-deleted", projectId, title });
+      }
+      return tx.removed();
+    },
+    options,
+  );
+}
+
 /** Removes a task and everything that refers to it. */
 export function removeTask(tx: Transaction, id: TaskId): void {
   for (const collection of ["comments", "notifications", "activity"] as const) {

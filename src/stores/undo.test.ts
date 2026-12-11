@@ -6,6 +6,7 @@ import {
   collectionStores,
   deleteProject,
   deleteTask,
+  deleteTasks,
   loadWorkspace,
   restoreDeleted,
   updateProject,
@@ -37,6 +38,14 @@ describe("undoing a delete", () => {
     const before = snapshot();
     const deleted = await deleteProject(projectId("chk"));
     expect(deleted.tasks?.length).toBeGreaterThan(0);
+    await restoreDeleted(deleted);
+    expect(snapshot()).toEqual(before);
+  });
+
+  it("restores several tasks, from different projects", async () => {
+    const before = snapshot();
+    const deleted = await deleteTasks([taskId("chk-1"), taskId("mob-2"), taskId("bil-3")]);
+    expect(deleted.tasks).toHaveLength(3);
     await restoreDeleted(deleted);
     expect(snapshot()).toEqual(before);
   });

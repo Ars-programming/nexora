@@ -6,6 +6,7 @@ import type {
   ProjectColor,
   ProjectHealth,
   ProjectStatus,
+  TaskLabel,
 } from "@/lib/schemas";
 
 export const projectStatusLabels: Record<ProjectStatus, string> = {
@@ -58,6 +59,11 @@ export const notificationTypeLabels: Record<NotificationType, string> = {
   "status-changed": "Status changes",
   "due-soon": "Due date reminders",
 };
+
+/** "design" is stored; "Design" is shown. */
+export function taskLabelName(label: TaskLabel): string {
+  return label === "qa" ? "QA" : label[0]?.toUpperCase() + label.slice(1);
+}
 
 export function colorOf({ color }: { color: ProjectColor }): string {
   return `var(--${color})`;

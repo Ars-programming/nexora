@@ -1,10 +1,19 @@
 "use client";
 
-import { Search } from "lucide-react";
+import { CircleCheckBig, FolderKanban, Plus, Search } from "lucide-react";
 import Link from "next/link";
 import { LogoMark } from "@/components/layout/logo-mark";
 import { ThemeToggle } from "@/components/layout/theme-toggle";
-import { IconButton, Kbd } from "@/components/ui";
+import {
+  Button,
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuShortcut,
+  DropdownMenuTrigger,
+  IconButton,
+  Kbd,
+} from "@/components/ui";
 import { openDialog } from "@/stores";
 import { Breadcrumbs } from "./breadcrumbs";
 import { UserMenu } from "./user-menu";
@@ -33,6 +42,25 @@ export function Topbar() {
           <IconButton aria-label="Search" className="lg:hidden" onClick={openPalette}>
             <Search aria-hidden="true" />
           </IconButton>
+          <DropdownMenu>
+            <DropdownMenuTrigger asChild>
+              <Button size="sm" variant="secondary" className="max-sm:size-8 max-sm:px-0">
+                <Plus aria-hidden="true" />
+                <span className="max-sm:sr-only">New</span>
+              </Button>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="end">
+              <DropdownMenuItem onSelect={() => openDialog({ type: "task" })}>
+                <CircleCheckBig aria-hidden="true" />
+                Task
+                <DropdownMenuShortcut>C</DropdownMenuShortcut>
+              </DropdownMenuItem>
+              <DropdownMenuItem onSelect={() => openDialog({ type: "project" })}>
+                <FolderKanban aria-hidden="true" />
+                Project
+              </DropdownMenuItem>
+            </DropdownMenuContent>
+          </DropdownMenu>
           <ThemeToggle variant="ghost" />
           <UserMenu />
         </div>

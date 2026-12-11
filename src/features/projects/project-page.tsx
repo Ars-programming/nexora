@@ -1,6 +1,6 @@
 "use client";
 
-import { FolderX } from "lucide-react";
+import { FolderX, Plus } from "lucide-react";
 import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
 import type { ReactNode } from "react";
@@ -8,7 +8,9 @@ import { Button, EmptyState, Tabs, TabsContent, TabsList, TabsTrigger } from "@/
 import { ActivityFeed } from "@/features/activity/activity-feed";
 import { setQuery, useQuery } from "@/lib/hooks/use-query";
 import type { Project } from "@/lib/schemas";
-import { openDialog, useProjectByKey, useRecentActivity } from "@/stores";
+import { openDialog, useProjectByKey, useProjectTasks, useRecentActivity } from "@/stores";
+import { Board, BoardFilters, useFilteredTasks } from "@/features/board/board";
+import { TaskList } from "@/features/tasks/task-list";
 import { ProjectActions } from "./project-actions";
 import { ProjectDot, ProjectHealthLabel, ProjectStatusBadge } from "./project-badges";
 import { ProjectOverview } from "./project-overview";
@@ -41,6 +43,8 @@ function ProjectDetail({ project }: { project: Project }) {
   const router = useRouter();
   const tabs: { value: string; label: string; content: ReactNode }[] = [
     { value: "overview", label: "Overview", content: <ProjectOverview project={project} /> },
+    { value: "board", label: "Board", content: <ProjectBoard project={project} /> },
+    { value: "list", label: "List", content: <ProjectList project={project} /> },
     { value: "activity", label: "Activity", content: <ProjectActivity project={project} /> },
   ];
   const view = useQuery("view");
@@ -62,6 +66,10 @@ function ProjectDetail({ project }: { project: Project }) {
           </div>
         </div>
         <div className="flex items-center gap-2">
+          <Button onClick={() => openDialog({ type: "task", projectId: project.id })}>
+            <Plus aria-hidden="true" />
+            New task
+          </Button>
           <Button
             variant="secondary"
             onClick={() => openDialog({ type: "project", id: project.id })}
@@ -100,4 +108,18 @@ function ProjectActivity({ project }: { project: Project }) {
       <ActivityFeed records={records} />
     </div>
   );
+}
+
+function ProjectBoard({ project }: { project: Project }) {
+  const tasks = useFilteredTasks(useProjectTasks(project.id));
+  return (
+    <>
+      <BoardFilters />
+      <Board tasks={tasks} project={project} />
+    </>
+  );
+}
+
+function ProjectList({ project }: { project: Project }) {
+  return <TaskList tasks={useProjectTasks(project.id)} hideProject />;
 }
