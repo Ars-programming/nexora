@@ -79,6 +79,7 @@ their picture. Nothing else needs configuring.
 | `npm run boards`     | Make the design boards again                |
 
 The first time you run the browser tests, get the browser with `npx playwright install chromium`.
+The tests build the app and serve it on port 3200, so a development server can stay running.
 
 ## Architecture
 
