@@ -38,7 +38,12 @@ export default defineConfig({
   workers: process.env.CI ? undefined : "75%",
   forbidOnly: Boolean(process.env.CI),
   retries: process.env.CI ? 2 : 0,
-  reporter: [["list"], ["html", { open: "never" }]],
+  // On CI, failures also show up as notes on the commit.
+  reporter: [
+    ["list"],
+    ["html", { open: "never" }],
+    ...(process.env.CI ? [["github"] as const] : []),
+  ],
   use: {
     baseURL,
     trace: "on-first-retry",
