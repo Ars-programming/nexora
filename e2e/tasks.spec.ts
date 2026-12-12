@@ -1,4 +1,4 @@
-import { expect, test, type Page } from "@playwright/test";
+import { expect, test, type Locator, type Page } from "@playwright/test";
 import { collectErrors, expectAccessible, open } from "./helpers";
 
 const column = (page: Page, name: string) => page.getByRole("region", { name, exact: true });
@@ -61,26 +61,42 @@ test("moves a card with the keyboard alone", async ({ page, isMobile }) => {
   test.skip(isMobile, "Phones have no keyboard");
   await open(page, "/board?project=chk");
   const title = (await cardTitles(page, "To do").first().textContent()) ?? "";
-  const grip = column(page, "To do")
-    .getByRole("button", { name: /with the keyboard/ })
-    .first();
-  await grip.focus();
-  await page.keyboard.press("Enter");
-  await expect(page.getByText(`${title} picked up. To do, position 1`)).toBeAttached();
-  await page.keyboard.press("ArrowRight");
+  const grips = (name: string) =>
+    column(page, name).getByRole("button", { name: /with the keyboard/ });
+  // Each key waits for the board to say where the card is, and for the focus to follow it.
+  const live = page.locator('p[aria-live="assertive"]');
+  const press = async (key: string, said: string | RegExp, focused: Locator) => {
+    await page.keyboard.press(key);
+    await expect(live).toContainText(said);
+    await expect(focused).toBeFocused();
+  };
+
+  await grips("To do").first().focus();
+  await press("Enter", `${title} picked up. To do, position 1`, grips("To do").first());
+  await press("ArrowRight", "In progress, position 1", grips("In progress").first());
   await expect(column(page, "In progress").getByRole("heading", { name: title })).toBeVisible();
 
   // Escape puts it back.
-  await page.keyboard.press("Escape");
+  await press("Escape", "Move canceled. To do, position 1", grips("To do").first());
   await expect(cardTitles(page, "To do").first()).toHaveText(title);
 
+  await press("Enter", `${title} picked up.`, grips("To do").first());
+  await press("ArrowRight", "In progress, position 1", grips("In progress").first());
+  await press("ArrowDown", "In progress, position 2", grips("In progress").nth(1));
   await page.keyboard.press("Enter");
-  await page.keyboard.press("ArrowRight");
-  await page.keyboard.press("ArrowDown");
-  await page.keyboard.press("Enter");
-  await expect(page.getByText(`${title} dropped. In progress, position 2`)).toBeAttached();
+  await expect(live).toContainText(`${title} dropped. In progress, position 2`);
   await expect(cardTitles(page, "In progress").nth(1)).toHaveText(title);
-  await page.waitForTimeout(1200);
+
+  // Wait until it is saved, then make sure it lasted.
+  await expect
+    .poll(() =>
+      page.evaluate((title) => {
+        const saved = JSON.parse(localStorage.getItem("nexora:workspace") ?? "{}");
+        const tasks = Object.values(saved.data?.tasks ?? {}) as { title: string; status: string }[];
+        return tasks.find((task) => task.title === title)?.status;
+      }, title),
+    )
+    .toBe("in-progress");
   await page.reload();
   await expect(cardTitles(page, "In progress").nth(1)).toHaveText(title);
 });
