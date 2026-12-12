@@ -80,7 +80,10 @@ needs configuring.
 | `npm run boards`     | Make the design boards again                |
 
 The first time you run the browser tests, get the browser with `npx playwright install chromium`.
-The tests build the app and serve it on port 3200, so a development server can stay running.
+The tests build the app and serve it on port 3200, so a development server can stay running. They
+run in Chromium by default. To add Firefox and Safari's engine, install them and set `BROWSERS`:
+`npx playwright install firefox webkit`, then `BROWSERS=chromium,firefox,webkit npm run test:e2e`.
+CI runs all three on every push.
 
 ## Architecture
 
@@ -127,7 +130,14 @@ rebuilds it in Figma.
 
 - **Accessible.** Everything works by keyboard, including drag and drop. Every page is checked with
   axe in both themes at three widths. Charts have a table for screen readers.
-- **Tested.** Vitest covers the logic and components; Playwright covers the journeys.
+- **Tested.** Vitest covers the logic and components. Playwright covers the journeys in Chromium,
+  Firefox, and WebKit.
+- **Secure by default.** Every response carries a Content Security Policy that allows nothing from
+  other sites, and headers that stop framing, MIME sniffing, and camera, microphone, and location
+  access. Pages are built ahead of time, so inline scripts are allowed by `'unsafe-inline'` rather
+  than a per-request nonce.
+- **Found by search engines.** `robots.txt` and a sitemap list the main pages and keep the
+  component gallery out.
 - **Fast.** Lighthouse scores 96 to 100 for performance on desktop, and 100 for accessibility, best
   practices, and SEO. On its simulated slow phone, the landing page scores 97, and pages in the
   workspace 72 to 78, since they build themselves from data in the browser.
@@ -137,6 +147,11 @@ rebuilds it in Figma.
 - It is a demo of a frontend. There is one signed-in person, and no real collaboration.
 - Data stays in one browser. Clearing site data clears it. Use **Settings > Data** to keep a copy.
 - The interface is in English.
+- Projects and people live in the browser, so the server can't know which exist. Addresses that no
+  project or person could have answer 404. Others of the right shape, like `/projects/zzz`, are
+  served, and the page explains that there's nothing there and asks search engines not to index it.
+- Demo data that you change keeps your changes. On a later day, all its dates move forward together,
+  so "due tomorrow" stays true.
 
 ## Author
 
