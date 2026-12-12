@@ -22,6 +22,21 @@ async function outcome(request: Promise<void>): Promise<string> {
 }
 
 describe("latency", () => {
+  it("can be skipped, without skipping failures", async () => {
+    let finished = false;
+    const request = simulateNetwork("workspace.load", undefined, { immediate: true }).then(
+      () => (finished = true),
+    );
+    await vi.advanceTimersByTimeAsync(0);
+    expect(finished).toBe(true);
+    await request;
+
+    failNext("workspace.load");
+    expect(await outcome(simulateNetwork("workspace.load", undefined, { immediate: true }))).toBe(
+      "network",
+    );
+  });
+
   it("is 150 to 600 ms", async () => {
     let finished = false;
     const request = simulateNetwork("tasks.list").then(() => (finished = true));

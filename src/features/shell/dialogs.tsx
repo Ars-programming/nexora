@@ -1,6 +1,7 @@
 "use client";
 
-import { Suspense, useState } from "react";
+import dynamic from "next/dynamic";
+import { Suspense, useEffect, useState } from "react";
 import {
   ConfirmDialog,
   Dialog,
@@ -13,24 +14,57 @@ import {
 } from "@/components/ui";
 import { attempt } from "@/lib/attempt";
 import { closeDialog, resetDemoData, useUiStore } from "@/stores";
-import { ProjectDialog } from "@/features/projects/project-dialog";
-import { TaskDialog } from "@/features/tasks/task-dialog";
-import { TaskDrawer } from "@/features/tasks/task-drawer";
-import { MemberDialog } from "@/features/team/member-dialog";
 import { CommandPalette } from "./command-palette";
 import { navItems } from "./nav";
 
+// None of these is needed to show a page, so they load once it has appeared, or when one opens.
+// Search stays, since people type into it the moment it opens.
+const ProjectDialog = dynamic(
+  () => import("@/features/projects/project-dialog").then((m) => m.ProjectDialog),
+  { ssr: false },
+);
+const TaskDialog = dynamic(() => import("@/features/tasks/task-dialog").then((m) => m.TaskDialog), {
+  ssr: false,
+});
+const TaskDrawer = dynamic(() => import("@/features/tasks/task-drawer").then((m) => m.TaskDrawer), {
+  ssr: false,
+});
+const MemberDialog = dynamic(
+  () => import("@/features/team/member-dialog").then((m) => m.MemberDialog),
+  { ssr: false },
+);
+
+/** True once the browser has a quiet moment after the page first shows. */
+function useIdle() {
+  const [isIdle, setIsIdle] = useState(false);
+  useEffect(() => {
+    if (typeof window.requestIdleCallback !== "function") {
+      const timer = setTimeout(() => setIsIdle(true), 200);
+      return () => clearTimeout(timer);
+    }
+    const handle = window.requestIdleCallback(() => setIsIdle(true), { timeout: 1500 });
+    return () => window.cancelIdleCallback(handle);
+  }, []);
+  return isIdle;
+}
+
 /** Every dialog that can be opened from anywhere. */
 export function Dialogs() {
+  const isIdle = useIdle();
+  const isOpen = useUiStore((state) => state.dialog !== null);
   return (
     <>
       <CommandPalette />
-      <ProjectDialog />
-      <TaskDialog />
-      <MemberDialog />
-      <Suspense>
-        <TaskDrawer />
-      </Suspense>
+      {isIdle || isOpen ? (
+        <>
+          <ProjectDialog />
+          <TaskDialog />
+          <MemberDialog />
+          <Suspense>
+            <TaskDrawer />
+          </Suspense>
+        </>
+      ) : null}
       <ResetDialog />
       <ShortcutsDialog />
     </>

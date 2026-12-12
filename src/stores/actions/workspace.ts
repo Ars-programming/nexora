@@ -20,7 +20,8 @@ export function loadWorkspace(): Promise<void> {
 async function load(): Promise<void> {
   useWorkspaceStore.setState({ status: "loading", error: null });
   try {
-    showWorkspace(await api.workspace.load());
+    // The data is already in this browser, so the first page shows without a pretend wait.
+    showWorkspace(await api.workspace.load({ immediate: true }));
   } catch (error) {
     useWorkspaceStore.setState({ status: "error", error: toApiError(error) });
   }

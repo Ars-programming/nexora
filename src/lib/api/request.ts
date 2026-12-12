@@ -4,7 +4,11 @@ import { readDatabase, transact, type ChangeSet, type Transaction } from "./data
 import { ApiError, toApiError } from "./errors";
 import { simulateNetwork, type Operation } from "./simulation";
 
-export type RequestOptions = { signal?: AbortSignal };
+export type RequestOptions = {
+  signal?: AbortSignal;
+  /** Skips the pretend wait. Planned and random failures still happen. */
+  immediate?: boolean;
+};
 
 /** What a write returns: its result, and every record it touched. */
 export type Mutation<T> = { data: T; changes: ChangeSet };
@@ -14,9 +18,9 @@ export async function query<S extends z.ZodType>(
   operation: Operation,
   schema: S,
   read: (db: Database) => unknown,
-  { signal }: RequestOptions = {},
+  { signal, immediate }: RequestOptions = {},
 ): Promise<z.output<S>> {
-  await simulateNetwork(operation, signal);
+  await simulateNetwork(operation, signal, { immediate });
   try {
     const result = schema.safeParse(read(readDatabase()));
     if (!result.success) throw new ApiError("server", { cause: result.error });

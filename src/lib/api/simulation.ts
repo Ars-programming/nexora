@@ -39,7 +39,11 @@ export function failNext(operation: Operation | "*" = "*", code: ApiErrorCode = 
 }
 
 /** Waits like a network would, then throws if this call is meant to fail. */
-export async function simulateNetwork(operation: Operation, signal?: AbortSignal): Promise<void> {
+export async function simulateNetwork(
+  operation: Operation,
+  signal?: AbortSignal,
+  { immediate = false }: { immediate?: boolean } = {},
+): Promise<void> {
   // Decided up front, so the outcome depends on the order of calls and not on their timing.
   const [shortest, longest] = config.latency;
   const wait = shortest + random() * (longest - shortest);
@@ -48,7 +52,7 @@ export async function simulateNetwork(operation: Operation, signal?: AbortSignal
   const match = planned.findIndex((plan) => plan.operation === "*" || plan.operation === operation);
   const [plan] = match === -1 ? [] : planned.splice(match, 1);
 
-  await delay(wait, signal);
+  await delay(immediate ? 0 : wait, signal);
 
   if (plan) throw new ApiError(plan.code);
   if (failsAtRandom) throw new ApiError("network");
