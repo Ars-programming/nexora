@@ -139,11 +139,7 @@ rebuilds it in Figma.
 
 ## Author
 
-Made by **[Your Name]**.
-
-- GitHub: [GitHub profile URL]
-- Portfolio: [Portfolio URL]
-- LinkedIn: [LinkedIn URL]
+Made by [Ars-programming](https://github.com/Ars-programming).
 
 ## License
 
