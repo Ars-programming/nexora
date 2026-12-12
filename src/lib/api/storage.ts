@@ -2,6 +2,7 @@ import { z } from "zod";
 import { createSeed } from "@/data/seed";
 import { databaseSchema, dateSchema, findBrokenReferences, type Database } from "@/lib/schemas";
 import { toDateString } from "@/lib/utils/dates";
+import { daysBetween, shiftDates } from "./shift-dates";
 
 export const STORAGE_KEY = "nexora:workspace";
 /** Data that could not be read is moved here instead of being thrown away. */
@@ -66,8 +67,14 @@ export function loadSnapshot(
 
   if (raw !== null) {
     const saved = parseSnapshot(raw, options);
-    if (saved && (saved.modified || saved.seededOn === toDateString(now))) {
-      return { snapshot: saved, notice: null };
+    const today = toDateString(now);
+    if (saved && saved.seededOn === today) return { snapshot: saved, notice: null };
+    // Changed demo data from another day keeps the changes, with every date moved to match.
+    if (saved?.modified) {
+      const days = daysBetween(saved.seededOn, today);
+      const snapshot = { ...saved, data: shiftDates(saved.data, days), seededOn: today };
+      saveSnapshot(storage, snapshot, options.version);
+      return { snapshot, notice: null };
     }
     // Untouched demo data from another day is regenerated, so its dates stay current.
     if (!saved) {

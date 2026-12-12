@@ -44,10 +44,19 @@ describe("loading", () => {
     expect(loadSnapshot(storage, now)).toEqual({ snapshot, notice: null });
   });
 
-  it("keeps changed data on later days, but refreshes untouched data", () => {
+  it("keeps changed data on later days, with its dates moved, but refreshes untouched data", () => {
     const snapshot = seedSnapshot(now);
-    saveSnapshot(storage, { ...snapshot, modified: true });
-    expect(loadSnapshot(storage, tomorrow).snapshot.seededOn).toBe(snapshot.seededOn);
+    const [id, task] = Object.entries(snapshot.data.tasks).find(([, { dueDate }]) => dueDate)!;
+    const tasks = { ...snapshot.data.tasks, [id]: { ...task, title: "Kept after a day" } };
+    const changed = { ...snapshot, data: { ...snapshot.data, tasks }, modified: true };
+    saveSnapshot(storage, changed);
+
+    const later = loadSnapshot(storage, tomorrow).snapshot;
+    expect(later).toMatchObject({ modified: true, seededOn: "2026-12-12" });
+    expect(later.data.tasks[id]).toMatchObject({ title: "Kept after a day" });
+    expect(later.data.tasks[id]!.dueDate).not.toBe(task.dueDate);
+    // Saved, so the next visit the same day doesn't move them again.
+    expect(loadSnapshot(storage, tomorrow).snapshot).toEqual(later);
 
     saveSnapshot(storage, snapshot);
     const refreshed = loadSnapshot(storage, tomorrow);
