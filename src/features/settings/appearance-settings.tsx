@@ -1,6 +1,7 @@
 "use client";
 
 import { useTheme } from "next-themes";
+import { useShallow } from "zustand/react/shallow";
 import { Field, Switch } from "@/components/ui";
 import { themes } from "@/features/shell/user-menu";
 import { accents } from "@/lib/design/accents";
@@ -14,7 +15,9 @@ import { Section } from "./section";
 export function AppearanceSettings() {
   const isMounted = useMounted();
   const { theme, setTheme } = useTheme();
-  const { accent, density, reduceMotion } = usePreferencesStore();
+  const { accent, density, reduceMotion } = usePreferencesStore(
+    useShallow(({ accent, density, reduceMotion }) => ({ accent, density, reduceMotion })),
+  );
 
   return (
     <div className="grid gap-4">

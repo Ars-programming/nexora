@@ -2,6 +2,7 @@
 
 import { Download, RotateCcw, Upload } from "lucide-react";
 import { useRef, useState } from "react";
+import { useShallow } from "zustand/react/shallow";
 import { Button, ConfirmDialog, Field, Switch, toast } from "@/components/ui";
 import { api, toApiError } from "@/lib/api";
 import { attempt } from "@/lib/attempt";
@@ -19,7 +20,9 @@ import { Choices } from "./choices";
 import { Section } from "./section";
 
 export function DataSettings() {
-  const { networkSpeed, simulateErrors } = usePreferencesStore();
+  const { networkSpeed, simulateErrors } = usePreferencesStore(
+    useShallow(({ networkSpeed, simulateErrors }) => ({ networkSpeed, simulateErrors })),
+  );
   return (
     <div className="grid gap-4">
       <Section
