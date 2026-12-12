@@ -23,6 +23,7 @@ import { ProjectDot, ProjectStatusBadge } from "@/features/projects/project-badg
 import { DueDate } from "@/features/tasks/due-date";
 import { TaskLink } from "@/features/tasks/task-link";
 import { attempt } from "@/lib/attempt";
+import { useDocumentTitle } from "@/lib/hooks/use-document-title";
 import { accessRoleLabels, departmentLabels } from "@/lib/domain/labels";
 import { isOverdue } from "@/lib/domain/task";
 import { useNow, useToday } from "@/lib/hooks/use-now";
@@ -43,9 +44,12 @@ import { localTime } from "./time-zones";
 export function MemberPage() {
   const { memberId } = useParams<{ memberId: string }>();
   const member = useMember(memberId as MemberId);
+  useDocumentTitle(member?.name);
   if (member) return <MemberDetail member={member} />;
   return (
     <>
+      {/* Every address of the right shape is served, so search engines are told here. */}
+      <meta name="robots" content="noindex" />
       <h1 className="sr-only">Person not found</h1>
       <EmptyState
         icon={<UserX />}

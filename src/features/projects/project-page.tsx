@@ -7,6 +7,7 @@ import type { ReactNode } from "react";
 import { Button, EmptyState, Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui";
 import { ActivityFeed } from "@/features/activity/activity-feed";
 import { setQuery, useQuery } from "@/lib/hooks/use-query";
+import { useDocumentTitle } from "@/lib/hooks/use-document-title";
 import type { Project } from "@/lib/schemas";
 import { openDialog, useProjectByKey, useProjectTasks, useRecentActivity } from "@/stores";
 import { Board, BoardFilters, useFilteredTasks } from "@/features/board/board";
@@ -18,10 +19,13 @@ import { ProjectOverview } from "./project-overview";
 export function ProjectPage() {
   const { projectKey } = useParams<{ projectKey: string }>();
   const project = useProjectByKey(projectKey ?? "");
+  useDocumentTitle(project?.name);
 
   if (!project) {
     return (
       <>
+        {/* Every address of the right shape is served, so search engines are told here. */}
+        <meta name="robots" content="noindex" />
         <h1 className="sr-only">Project not found</h1>
         <EmptyState
           icon={<FolderX />}

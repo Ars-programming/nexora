@@ -40,6 +40,7 @@ test("creates a project, then edits it", async ({ page }) => {
   // It's still there after a reload, at an address that wasn't built ahead of time.
   await page.reload();
   await expect(page.getByRole("heading", { level: 1, name: "Design language" })).toBeVisible();
+  await expect(page).toHaveTitle("Design language — NEXORA");
 });
 
 test("finds projects, and keeps the filters in the address", async ({ page }) => {
@@ -113,9 +114,28 @@ test("a project has tabs that the address remembers", async ({ page }) => {
   );
 });
 
+test("names the tab after the project", async ({ page }) => {
+  await open(page, "/projects/chk");
+  await expect(page).toHaveTitle("Checkout redesign — NEXORA");
+  await page
+    .getByRole("link", { name: "Projects", exact: true })
+    .filter({ visible: true })
+    .first()
+    .click();
+  await expect(page).toHaveTitle("Projects — NEXORA");
+});
+
+test("answers 404 for an address no project could have", async ({ page }) => {
+  const response = await page.goto("/projects/not-a-project");
+  expect(response?.status()).toBe(404);
+  await expect(page.getByText("This page doesn’t exist")).toBeVisible();
+});
+
 test("explains a project that doesn't exist", async ({ page }) => {
+  // Any 2 to 5 letters could be a project made in this browser, so the page is served.
   await page.goto("/projects/nope");
   await expect(page.getByText("This project doesn’t exist")).toBeVisible();
+  await expect(page.locator('meta[name="robots"][content="noindex"]')).toBeAttached();
   await page.getByRole("link", { name: "See all projects" }).click();
   await expect(page.getByRole("heading", { level: 1, name: "Projects" })).toBeVisible();
 });

@@ -96,6 +96,15 @@ test("adds a teammate, edits them, and removes them", async ({ page }) => {
 test("explains a person who doesn't exist", async ({ page }) => {
   await page.goto("/team/nobody");
   await expect(page.getByText("Nobody here by that name")).toBeVisible();
+  await expect(page.locator('meta[name="robots"][content="noindex"]')).toBeAttached();
+
+  const response = await page.goto("/team/not%20a%20person");
+  expect(response?.status()).toBe(404);
+});
+
+test("names the tab after the person", async ({ page }) => {
+  await open(page, "/team/member-maya");
+  await expect(page).toHaveTitle("Maya Lindqvist — NEXORA");
 });
 
 test("reads, deletes, and restores notifications", async ({ page }) => {
