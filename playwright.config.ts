@@ -1,8 +1,36 @@
-import { defineConfig, devices } from "@playwright/test";
+import { defineConfig, devices, type Project } from "@playwright/test";
 
 // Not 3000, so that the tests never run against a development server by mistake.
 const port = 3200;
 const baseURL = `http://localhost:${port}`;
+
+// Chromium by default. BROWSERS=chromium,firefox,webkit runs the others too, once installed.
+const browsers = (process.env.BROWSERS ?? "chromium").split(",").map((name) => name.trim());
+const desktop = { width: 1440, height: 900 };
+const phone = { width: 375, height: 812 };
+
+const projects: { browser: string; project: Project }[] = [
+  {
+    browser: "chromium",
+    project: { name: "desktop", use: { ...devices["Desktop Chrome"], viewport: desktop } },
+  },
+  {
+    browser: "chromium",
+    project: { name: "mobile", use: { ...devices["Pixel 7"], viewport: phone } },
+  },
+  {
+    browser: "firefox",
+    project: { name: "firefox", use: { ...devices["Desktop Firefox"], viewport: desktop } },
+  },
+  {
+    browser: "webkit",
+    project: { name: "webkit", use: { ...devices["Desktop Safari"], viewport: desktop } },
+  },
+  {
+    browser: "webkit",
+    project: { name: "webkit-mobile", use: { ...devices["iPhone 13"], viewport: phone } },
+  },
+];
 
 export default defineConfig({
   testDir: "./e2e",
@@ -15,16 +43,9 @@ export default defineConfig({
     baseURL,
     trace: "on-first-retry",
   },
-  projects: [
-    {
-      name: "desktop",
-      use: { ...devices["Desktop Chrome"], viewport: { width: 1440, height: 900 } },
-    },
-    {
-      name: "mobile",
-      use: { ...devices["Pixel 7"], viewport: { width: 375, height: 812 } },
-    },
-  ],
+  projects: projects
+    .filter(({ browser }) => browsers.includes(browser))
+    .map(({ project }) => project),
   webServer: {
     command: `npm run build && npm run start -- -p ${port}`,
     url: baseURL,
