@@ -1,7 +1,7 @@
 "use client";
 
 import { Trash2, X } from "lucide-react";
-import type { ReactNode } from "react";
+import { useLayoutEffect, useRef, type ReactNode } from "react";
 import {
   Button,
   DropdownMenu,
@@ -36,8 +36,11 @@ export function BulkBar({ tasks, onClear }: { tasks: Task[]; onClear: () => void
       tasks.every(({ projectId }) => projects[projectId]?.memberIds.includes(id)),
   );
 
+  const bar = useLiftToasts();
+
   return (
     <div
+      ref={bar}
       role="toolbar"
       aria-label="Selected tasks"
       className="fixed inset-x-3 bottom-20 z-30 mx-auto flex w-fit max-w-[calc(100%-1.5rem)] flex-wrap items-center gap-2 rounded-md border border-border-strong bg-surface-1 p-2 shadow-lg md:bottom-6"
@@ -81,6 +84,25 @@ export function BulkBar({ tasks, onClear }: { tasks: Task[]; onClear: () => void
       </IconButton>
     </div>
   );
+}
+
+/** Keeps messages above the bar, so they never cover it. It can wrap to two rows. */
+function useLiftToasts() {
+  const bar = useRef<HTMLDivElement>(null);
+  useLayoutEffect(() => {
+    const element = bar.current;
+    if (!element) return;
+    const root = document.documentElement;
+    const lift = () => root.style.setProperty("--bulk-bar-space", `${element.offsetHeight + 8}px`);
+    lift();
+    const observer = new ResizeObserver(lift);
+    observer.observe(element);
+    return () => {
+      observer.disconnect();
+      root.style.removeProperty("--bulk-bar-space");
+    };
+  }, []);
+  return bar;
 }
 
 function BulkMenu({

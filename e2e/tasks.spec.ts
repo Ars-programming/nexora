@@ -225,6 +225,36 @@ test("changes several tasks at once", async ({ page }) => {
   await expect(page.getByRole("checkbox", { name: "Select CHK-21" })).toBeVisible();
 });
 
+test("messages never cover the bulk bar", async ({ page }) => {
+  for (const width of [320, 375, 390, 768, 1440]) {
+    await page.setViewportSize({ width, height: 800 });
+    await open(page, "/tasks?project=chk&status=backlog");
+    await page.getByRole("checkbox", { name: "Select CHK-21" }).click();
+    await page.getByRole("checkbox", { name: "Select CHK-22" }).click();
+    const bar = page.getByRole("toolbar", { name: "Selected tasks" });
+    await bar.getByRole("button", { name: "Priority" }).click();
+    await page.getByRole("menuitem", { name: "Urgent" }).click();
+    const message = page.locator("[data-sonner-toast]").filter({ hasText: "2 tasks updated" });
+    await expect(message).toBeVisible();
+
+    // Wait for the message to settle, then compare where the two are.
+    await expect
+      .poll(async () => {
+        const [a, b] = await Promise.all([message.boundingBox(), bar.boundingBox()]);
+        if (!a || !b) return "missing";
+        const overlaps =
+          a.x < b.x + b.width &&
+          b.x < a.x + a.width &&
+          a.y < b.y + b.height &&
+          b.y < a.y + a.height;
+        return overlaps ? `overlaps at ${width}px` : "clear";
+      })
+      .toBe("clear");
+    // The click must reach the button itself, with no waiting for the message to go.
+    await bar.getByRole("button", { name: "Delete" }).click({ trial: true, timeout: 1000 });
+  }
+});
+
 test("opens a new task with a key press, and finds tasks in the palette", async ({ page }) => {
   await open(page, "/dashboard");
   await page.keyboard.press("c");

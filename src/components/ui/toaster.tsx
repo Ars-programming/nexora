@@ -6,6 +6,9 @@ import { Toaster as SonnerToaster, type ToasterProps } from "sonner";
 
 export { toast } from "sonner";
 
+// Above the navigation bar on small screens, and above the bulk bar while it shows.
+const bottom = "calc(var(--toast-bottom) + var(--bulk-bar-space, 0px))";
+
 const tokens = {
   "--normal-bg": "var(--surface-1)",
   "--normal-text": "var(--fg)",
@@ -19,8 +22,8 @@ export function Toaster() {
     <SonnerToaster
       theme={(theme ?? "system") as ToasterProps["theme"]}
       position="bottom-right"
-      // Clears the navigation bar at the bottom of small screens.
-      mobileOffset={{ bottom: 88 }}
+      offset={{ bottom }}
+      mobileOffset={{ bottom }}
       style={tokens}
       toastOptions={{
         style: {

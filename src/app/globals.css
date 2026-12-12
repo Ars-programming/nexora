@@ -290,6 +290,17 @@
   --default-transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
+/* Where messages sit: clear of the navigation bar at the bottom of small screens. */
+:root {
+  --toast-bottom: 88px;
+}
+
+@media (min-width: 48rem) {
+  :root {
+    --toast-bottom: 24px;
+  }
+}
+
 @layer base {
   html {
     scroll-padding-top: 5rem;
