@@ -2,12 +2,13 @@ import { GeistMono } from "geist/font/mono";
 import { GeistSans } from "geist/font/sans";
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
+import { getSiteUrl } from "@/lib/site-url";
 import { Providers } from "./providers";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  // Links in previews need a full address. Set this where the site is hosted.
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"),
+  // Links in previews need a full address.
+  metadataBase: getSiteUrl(),
   title: { default: "NEXORA — Project management, refined", template: "%s — NEXORA" },
   openGraph: { type: "website", siteName: "NEXORA" },
   twitter: { card: "summary_large_image" },

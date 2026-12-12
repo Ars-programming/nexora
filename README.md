@@ -62,8 +62,9 @@ npm run build
 npm start
 ```
 
-Set `NEXT_PUBLIC_SITE_URL` to the site's address when you host it, so that link previews can find
-their picture. Nothing else needs configuring.
+Link previews need the site's full address. On Vercel, the production address is found
+automatically. Elsewhere, or to use your own domain, set `NEXT_PUBLIC_SITE_URL`. Nothing else
+needs configuring.
 
 ## Scripts
 
