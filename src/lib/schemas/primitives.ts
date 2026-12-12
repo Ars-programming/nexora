@@ -1,4 +1,5 @@
 import { z } from "zod";
+import "./zod-config";
 
 const id = z.string().min(1).max(64);
 

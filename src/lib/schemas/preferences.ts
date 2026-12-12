@@ -1,4 +1,5 @@
 import { z } from "zod";
+import "./zod-config";
 import { accents, type AccentName } from "@/lib/design/accents";
 import {
   densities,
